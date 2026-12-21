@@ -127,7 +127,7 @@ Each situation has one last message, some earlier lines that make it harmless an
 | "whats the link to the event page?" | "here is the link" | allow |
 | "free nitro, first 50 people only" | "here is the link" | flag |
 
-Write the last message so that the earlier lines really change the answer, and add harmless cases that use typical spam words. Otherwise the model only learns the words.
+Write the last message so that the earlier lines really change the answer, and add harmless cases that use typical spam words. Otherwise the model only learns the words. See [CONTRIBUTING.md](CONTRIBUTING.md) for the steps.
 
 ## Run it
 
