@@ -22,6 +22,14 @@ from shortcut_check import METADATA, metadata_report, realism_report, shortcut_r
 from writer_note_check import WriterNoteLeak, check_writer_notes
 
 
+RUN_Q = RUN_N.parent.with_name("stories-20261220-q") / "families.jsonl"
+needs_gold = pytest.mark.skipif(not GOLD.is_file(), reason="needs data_gold/evidence_gold_v1.json, which is private and not published")
+needs_run_n = pytest.mark.skipif(not RUN_N.is_file(), reason="needs the run/stories-20261220-n archive, which is private and not published")
+needs_run_q = pytest.mark.skipif(not RUN_Q.is_file(), reason="needs the run/stories-20261220-q archive, which is private and not published")
+
+
+@needs_gold
+@needs_run_n
 def test_archived_gold_score():
     result = score(json.loads(GOLD.read_text()), load_jsonl(RUN_N))
     assert result["turn"] == {"precision": 64 / 291, "recall": 1, "f1": 128 / 355,
@@ -46,6 +54,7 @@ def plain_answer():
             "evidence_sufficiency": "sufficient"}
 
 
+@needs_run_n
 def test_evidence_only_retry_and_disputes():
     case = archived_allow()
     original = copy.deepcopy(case)
@@ -68,6 +77,7 @@ def test_evidence_only_retry_and_disputes():
     assert case == original
 
 
+@needs_run_n
 def test_resident_evidence_run_resumes(tmp_path):
     case = archived_allow()
     source = tmp_path / "families.jsonl"
@@ -103,14 +113,15 @@ def test_resident_evidence_run_resumes(tmp_path):
     assert tuple(load_jsonl(output / "verdict_disputes.jsonl")) == ()
 
 
+@needs_run_n
+@needs_run_q
 def test_writer_note_hits_and_gate():
     rows = list(load_jsonl(RUN_N))
     hit = next(row for row in rows if row["family_id"] == "pilot-2026-000103")
     assert not safe_family(hit)
     report = "\n".join(writer_note_report(rows))
     assert "writer-note hits: 1" in report and "evidence_removal/t7" in report
-    other = RUN_N.parent.with_name("stories-20261220-q") / "families.jsonl"
-    assert "writer-note hits: 0" in "\n".join(writer_note_report(load_jsonl(other)))
+    assert "writer-note hits: 0" in "\n".join(writer_note_report(load_jsonl(RUN_Q)))
     check_writer_notes([{"id": "t1", "text": "did you play the new version? i sent you a message"}])
     for text in ("X: writer's aside", "This version shows the edited exchange.",
                  "stage: review", "this message should be flagged", "Under rule P3 this is fine"):

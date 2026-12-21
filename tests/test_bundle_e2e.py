@@ -18,6 +18,10 @@ from pathlib import Path
 from fake_g4_server import assessment_reply, background_reply, edit_reply, fake_flags, keyed_flag, plan_reply, review_answer, write_reply
 from image_story_fixtures import image_story_items
 from zipfile import ZipFile
+
+if os.environ.get("ROTTIE_TEST_CHECKOUT"):
+    # The fake colab and llama-server run as copies of this file in a temporary folder, away from the checkout.
+    sys.path.insert(0, os.environ["ROTTIE_TEST_CHECKOUT"])
 from offline import schema_properties
 
 
@@ -325,7 +329,8 @@ cp "$BUNDLE_TEST_ROOT/release/${5##*/}" "$7"
         env = {**os.environ, "PATH": f"{fake_bin}:{os.environ['PATH']}",
                "BUNDLE_TEST_ROOT": str(root), "HF_HUB_CACHE": str(root / "weights"),
                "ROTTIE_BACKEND_DIR": str(root / "backend"), "ROTTIE_BACKEND_CHECKSUMS": str(checksums),
-               "HF_HUB_OFFLINE": "1", "FAKE_KEYED_CONFIGS": str(PROJECT / "configs")}
+               "HF_HUB_OFFLINE": "1", "FAKE_KEYED_CONFIGS": str(PROJECT / "configs"),
+               "ROTTIE_TEST_CHECKOUT": str(PROJECT)}
         for name in ("PYTHONPATH", "PYTHONSAFEPATH", "KEEP_SESSION", "REQUEST_BUDGET"):
             env.pop(name, None)
 

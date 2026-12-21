@@ -150,6 +150,7 @@ case "$1" in
     --query-gpu=name,memory.total) echo "${FAKE_GPU:-NVIDIA RTX PRO 6000}, ${FAKE_MEMORY:-98304}";;
     --query-gpu=memory.used,memory.total) echo "61234, ${FAKE_MEMORY:-98304}";;
     --query-compute-apps=pid,used_gpu_memory)
+        shopt -s nullglob  # no pid files yet means no lines, like the real nvidia-smi
         for file in "$FAKE_ROOT"/pid-*; do echo "$(cat "$file"), 14000"; done;;
     *) exit 99;;
 esac
