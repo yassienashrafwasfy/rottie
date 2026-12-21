@@ -1,0 +1,80 @@
+# Fast checks that run on every commit. The full test suite takes about 5 minutes
+# and is not part of the hooks. See CONTRIBUTING.md.
+#
+#   pre-commit install            run the hooks on every commit
+#   pre-commit run --all-files    run them on the whole repository
+#
+# Ruff reads its rules from ruff.toml at the repository root (notebooks are excluded there).
+# Gitleaks reads .gitleaks.toml at the repository root, if there is one.
+# The tool versions match ci/ and requirements-ci.txt.
+minimum_pre_commit_version: "3.2.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # The fixers skip notebooks, data files and the locked hash index, so nothing generated gets rewritten.
+      # The files listed last already have a trailing space or an extra blank line at the end.
+      # They stay as they are. Remove a file from the list when you touch it and clean it up.
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: &fixer_exclude |
+          (?x)^(
+            .*\.(ipynb|jsonl|sha256)|
+            LICENSE|
+            image_story\.py|
+            tests/test_batch_pilot\.py|
+            tests/test_pipeline\.py|
+            configs/(consent_families|consent_hard_negatives|sexting_situations|typing_habits)\.json
+          )$
+      - id: end-of-file-fixer
+        exclude: *fixer_exclude
+      - id: check-json
+      - id: check-yaml
+      - id: check-merge-conflict
+      # The biggest tracked files are the notebooks (6 MB) and the hash index (3.5 MB).
+      - id: check-added-large-files
+        args: [--maxkb=8192, --enforce-all]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      # Lint only. There is no formatter, so no hook restyles the code.
+      - id: ruff-check
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        args: [--severity=warning]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      # Scans the staged changes. It has nothing to scan under --all-files.
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: private-paths
+        name: block private paths
+        entry: >-
+          This file must stay out of git (run/, drafts/, data_test/, data_gold/, *.sqlite, .env, *.gguf,
+          *.token, credentials*.json or .claude/). Unstage it with: git restore --staged PATH
+        language: fail
+        files: |
+          (?x)^(
+            (run|drafts|data_test|data_gold|\.claude)/.*|
+            .*\.sqlite.*|
+            .*\.(gguf|token)|
+            (.*/)?credentials[^/]*\.json|
+            (.*/)?\.env(\.(?!example$|sample$|template$)[^/]*)?
+          )$
+      # Whole-tree checks from the CI: private files, personal paths and emails, secret patterns
+      # (also inside the notebook bundles) and JSON that does not parse. Takes about a second.
+      - id: repo-checks
+        name: repo checks (ci/check_repo.py)
+        entry: python ci/check_repo.py
+        language: python
+        pass_filenames: false
+        always_run: true
