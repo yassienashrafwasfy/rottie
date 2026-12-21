@@ -139,7 +139,8 @@ Rules for good spam situations:
 
 - Branch from `main` with a short name that says what it does, for example `spam-situations`. Do not push to `main`.
 - `main` is protected by a repository rule. It takes changes only through a pull request with one approving review from someone other than its author. It cannot be force-pushed or deleted.
-- History on `main` is linear, so there are no merge commits. Merge with **Squash and merge**: the rule also requires signed commits, and GitHub signs a squash commit but [not rebased ones](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification#signature-verification-for-rebase-and-merge).- One topic per pull request. Keep it small enough to read.
+- History on `main` is linear, so there are no merge commits. Merge with **Squash and merge**: the rule also requires signed commits, and GitHub signs a squash commit but [not rebased ones](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification#signature-verification-for-rebase-and-merge).
+- One topic per pull request. Keep it small enough to read.
 - Write short plain commit messages that say what changed.
 - Before you open the pull request: hooks pass, the tests you touched pass, the notebook is refreshed, and the full suite passes.
 - In the description, say what you added, which files in `configs/` changed, how you checked it, and whether you ran any model.
