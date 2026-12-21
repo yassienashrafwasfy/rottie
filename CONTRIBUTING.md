@@ -6,12 +6,12 @@ Read the [README](README.md) first. It explains the idea and how the data is mad
 
 ## Setup
 
-You need Python 3.10 or later. Make a virtual environment outside the repository, then install the test dependencies:
+You need Python 3.12 or later. The offline example also runs on 3.10, but some tests do not. Make a virtual environment outside the repository, then install the test dependencies:
 
 ```sh
 python -m venv ~/venvs/rottie
 . ~/venvs/rottie/bin/activate
-pip install pytest jsonschema==4.26.0 huggingface_hub==1.27.0 pyarrow langid scikit-learn numpy pillow
+pip install -r requirements-test.txt
 ```
 
 Check that it works with the offline example. It needs no GPU:
@@ -34,7 +34,7 @@ The whole suite takes about 5 minutes. While you work, run only the files you to
 PYTHONPATH=tests:. python -m pytest -q tests/test_hard_negatives.py
 ```
 
-A fresh clone has a few known failures: some tests need private files that are not published, and some use a fake Colab helper that cannot import `offline`. The README lists them. Run the suite once before you change anything, so you know which failures were already there.
+In a fresh clone nothing should fail. Four tests in `tests/test_quality_milestone.py` are skipped, because they need private files that are not published.
 
 Tests use fake model servers (`tests/fake_g4_server.py`, `tests/fake_g4_hub.py`). No test needs a real model.
 
@@ -61,6 +61,8 @@ pre-commit run --all-files
 | large files | Blocks files over 8 MB. The notebooks and the hash index are below that |
 | private paths | Blocks `run/`, `drafts/`, `data_test/`, `data_gold/`, `*.sqlite*`, `.env`, `*.gguf`, `*.token`, `credentials*.json` and `.claude/`, even with `git add -f` |
 | repo checks | Runs `ci/check_repo.py` over the whole tree: private files, personal paths and emails, secret patterns (also inside the notebook bundles) and JSON that does not parse |
+
+The repo checks also fail when a commit uses an email address other than a GitHub noreply address. Turn on "Keep my email addresses private" in your GitHub settings before your first commit.
 
 Do not skip the hooks with `--no-verify`. If a hook is wrong, fix the hook in its own pull request.
 
@@ -134,6 +136,6 @@ Rules for good spam situations:
 - Branch from `main` with a short name that says what it does, for example `spam-situations`. Do not push to `main`.
 - One topic per pull request. Keep it small enough to read.
 - Write short plain commit messages that say what changed.
-- Before you open the pull request: hooks pass, the tests you touched pass, the notebook is refreshed, and the full suite fails no more than it did before your change.
+- Before you open the pull request: hooks pass, the tests you touched pass, the notebook is refreshed, and the full suite passes.
 - In the description, say what you added, which files in `configs/` changed, how you checked it, and whether you ran any model.
 - Do not commit generated output, caches, notebooks you did not refresh, or anything the hooks block.
