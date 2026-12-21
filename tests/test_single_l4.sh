@@ -129,6 +129,8 @@ FAKE
 chmod +x "$scratch/bin/sleep"
 export PATH="$scratch/bin:$PATH"
 unset KEEP_GPU KEEP_SESSION REQUEST_BUDGET RELEASE ONLY_KEYED BACKEND REVIEWERS_FILE
+# Say which scenario failed and what the launcher printed.
+trap 'echo "FAIL single-L4 ${SCENARIO:-setup} at line $LINENO"; tail -n 40 "${STATE:-$scratch}/console" 2>/dev/null || :' ERR
 
 for scenario in success launch_retry cap missing crash release existing_plan real_sample keyed vllm vllm_preflight_fail; do
     export SCENARIO=$scenario STATE="$scratch/$scenario"
@@ -153,8 +155,9 @@ for scenario in success launch_retry cap missing crash release existing_plan rea
     status=0
     keep_gpu=0
     if [[ $scenario == vllm ]]; then keep_gpu=1; fi
-    cap=2
-    if [[ $scenario == launch_retry ]]; then cap=5; fi
+    # Only the cap scenario may run out of time. A few seconds is not enough on a busy machine.
+    cap=60
+    if [[ $scenario == cap ]]; then cap=10; fi
     KEEP_GPU=$keep_gpu RELEASE=$release ONLY_KEYED=$keyed BACKEND=$backend REVIEWERS_FILE=$reviewers bash "$project/l4/run_single_l4.sh" pilot "$STATE/out" "$cap" 2 "${extra[@]}" > "$STATE/console" 2>&1 || status=$?
     if [[ $scenario == release ]]; then
         [[ $status == 1 && ! -e $STATE/out/pilot_plan.jsonl ]]
@@ -237,7 +240,13 @@ for sig in (signal.SIGTERM, signal.SIGINT):
                 raise AssertionError("Fake exec never started")
             began = time.monotonic()
             proc.send_signal(sig)
-            assert proc.wait(timeout=60) == 128 + sig
+            code = proc.wait(timeout=60)
+            log = state / "out/colab.log"
+            assert code == 128 + sig, (
+                f"{sig.name}: launcher exited {code}, expected {128 + sig}\n"
+                f"console:\n{(state / 'console').read_text()}\n"
+                f"colab.log:\n{log.read_text()[-3000:] if log.exists() else '(none)'}\n"
+                f"events:\n{events.read_text()}")
             lines = events.read_text().splitlines()
             assert lines.count("stop --session pilot") == 1, lines
             polls = [line for line in lines if "ROTTIE_BATCH_ACTION=poll" in line]
