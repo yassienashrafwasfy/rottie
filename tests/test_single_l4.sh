@@ -224,9 +224,11 @@ project, scratch = map(Path, sys.argv[1:])
 for sig in (signal.SIGTERM, signal.SIGINT):
     state = scratch / sig.name
     state.mkdir()
-    env = dict(os.environ, STATE=str(state), SCENARIO="hanging", KEEP_SESSION="1")
+    env = dict(os.environ, STATE=str(state), SCENARIO="hanging", KEEP_SESSION="1",
+               PS4="+${FUNCNAME[0]:-main}:${LINENO} ")
     with (state / "console").open("w") as console:
-        proc = subprocess.Popen(["bash", project / "l4/run_single_l4.sh", "pilot",
+        # -x puts the launcher's last commands in the console for the failure message.
+        proc = subprocess.Popen(["bash", "-x", project / "l4/run_single_l4.sh", "pilot",
                                  state / "out", "240", "2"], env=env, stdout=console, stderr=console)
         try:
             deadline = time.monotonic() + 10
@@ -244,7 +246,7 @@ for sig in (signal.SIGTERM, signal.SIGINT):
             log = state / "out/colab.log"
             assert code == 128 + sig, (
                 f"{sig.name}: launcher exited {code}, expected {128 + sig}\n"
-                f"console:\n{(state / 'console').read_text()}\n"
+                f"console:\n{(state / 'console').read_text()[-6000:]}\n"
                 f"colab.log:\n{log.read_text()[-3000:] if log.exists() else '(none)'}\n"
                 f"events:\n{events.read_text()}")
             lines = events.read_text().splitlines()
