@@ -1,0 +1,9 @@
+# Packages the tests need. Same as the README.
+pytest
+jsonschema==4.26.0
+huggingface_hub==1.27.0
+pyarrow
+langid
+scikit-learn
+numpy
+pillow

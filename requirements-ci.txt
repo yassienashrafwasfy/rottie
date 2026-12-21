@@ -1,0 +1,6 @@
+# Tools the CI workflow runs. Dependabot keeps these current.
+ruff==0.17.8
+bandit==1.9.4
+pip-audit==2.10.1
+shellcheck-py==0.12.0.1
+actionlint-py==1.7.12.25

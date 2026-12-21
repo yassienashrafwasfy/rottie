@@ -1,6 +1,8 @@
 # Private or generated files: never commit these
 run/
 drafts/
+data_test/
+data_gold/
 *private*
 *.sqlite*
 *.gguf

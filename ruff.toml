@@ -1,0 +1,11 @@
+# Lint for real bugs only: syntax errors, pyflakes and flake8-bugbear. No style rules, no formatting.
+target-version = "py310"
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E9", "F", "B"]
+ignore = [
+    "B023",  # the closures here run inside the loop that defines them
+    "B905",  # zip(strict=) is a style choice
+    "B007",  # an unused loop name is harmless
+]

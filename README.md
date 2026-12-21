@@ -6,6 +6,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-orange.svg)](LICENSE)
 ![Status: in progress](https://img.shields.io/badge/status-in%20progress-black.svg)
+[![CI](https://github.com/yassienashrafwasfy/rottie/actions/workflows/ci.yml/badge.svg)](https://github.com/yassienashrafwasfy/rottie/actions/workflows/ci.yml)
 
 Rottie is a research project to build a small moderation model for Discord and Telegram bots. It reads a server's rules and the recent chat, then decides whether the last message breaks a rule.
 
@@ -140,11 +141,11 @@ python offline.py /tmp/rottie-offline
 Run the tests:
 
 ```sh
-pip install pytest jsonschema==4.26.0 huggingface_hub==1.27.0 pyarrow langid scikit-learn numpy pillow
-PYTHONPATH=tests:. python -m pytest -q tests
+pip install -r requirements-test.txt
+PYTHONPATH=tests:. python -m pytest -q -ra tests
 ```
 
-On 21 December 2026, 448 tests pass and 8 fail in this copy. Four need private run files or test data that are not published, in `tests/test_quality_milestone.py`. The other four, in `tests/test_bundle_e2e.py` and `tests/test_speed_bench.py`, fail because the fake Colab command cannot import `offline`.
+On 21 December 2026, 452 tests pass and 4 are skipped in this copy. The 4 skipped tests, in `tests/test_quality_milestone.py`, need private run archives and gold data that are not published, and they say so in their skip reason. Use Python 3.12 or later for the tests. On Python 3.10 some tests fail, one of them because `score_s3.py` calls `hashlib.file_digest`, which needs 3.11. The offline example above does work on 3.10.
 
 Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96 GB). See [docs/PIPELINE.md](docs/PIPELINE.md) for the full pipeline, [BOT_SECURITY.md](BOT_SECURITY.md) for attacks on the bot and [DATASET_CARD.md](DATASET_CARD.md) for the data format.
 
@@ -155,6 +156,26 @@ Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96
 | `schemas/` | JSON formats |
 | `l4/` | Scripts that run batches on Colab GPUs |
 | `tests/` | Tests with fake model servers |
+
+## Checks
+
+Every push and pull request runs the checks below with GitHub Actions (see `.github/workflows/`). They need no secrets. The tools are listed in `requirements-ci.txt`, so `pip install -r requirements-ci.txt` gives you all of them except gitleaks, which you can download from its releases page.
+
+| Check | What it looks for | Run it yourself |
+|---|---|---|
+| Ruff | Syntax errors, unused names and common bug patterns | `ruff check .` |
+| Shellcheck | Mistakes in the shell scripts | `shellcheck --severity=warning $(git ls-files '*.sh')` |
+| Actionlint | Mistakes in the workflow files | `actionlint` |
+| Tests | All pytest tests on Python 3.12 and 3.14, and the shell tests in `tests/` on 3.14 | the pytest command above, then `for s in tests/test_*.sh; do bash "$s"; done` |
+| Bandit | Risky Python calls, medium and high severity only | `bandit -c bandit.yaml -r . -ll -q` |
+| pip-audit | Known vulnerabilities in the test and CI packages | `pip-audit -r requirements-test.txt` |
+| Repo checks | Private files, home paths, personal email addresses, secrets inside the notebook bundles, JSON that does not parse | `python ci/check_repo.py` |
+| Gitleaks | Secrets anywhere in the git history | `gitleaks git --redact .` |
+| CodeQL | Deeper security analysis, on pushes to main and weekly | runs on GitHub only |
+
+The repo checks also fail when a commit uses an email address other than a GitHub noreply address. Turn on "Keep my email addresses private" in your GitHub settings before you commit.
+
+If you change a Python or shell file that the notebooks embed, run `python refresh_notebook.py` and `python refresh_notebook.py --g4`. The notebook tests fail until you do.
 
 ## Limits
 
