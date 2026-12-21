@@ -62,7 +62,7 @@ def colab(args):
                 members = {Path(member.name) for member in archive}
             for member in members:
                 assert member.suffix != ".ipynb", member
-                assert not {"__pycache__", ".pytest_cache"}.intersection(member.parts), member
+                assert not {"__pycache__", ".pytest_cache", ".tox"}.intersection(member.parts), member
                 assert member.parts[:1] not in {("run",), ("drafts",)}, member
                 assert member not in {Path(name) for name in (
                     "families.jsonl", "batch_state.sqlite", "pilot_plan.jsonl",

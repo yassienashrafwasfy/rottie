@@ -138,14 +138,16 @@ pip install jsonschema
 python offline.py /tmp/rottie-offline
 ```
 
-Run the tests:
+Run the tests with [tox](https://tox.wiki). It makes its own environments from `tox.toml` and downloads a Python version you do not have:
 
 ```sh
-pip install -r requirements-test.txt
-PYTHONPATH=tests:. python -m pytest -q -ra tests
+pip install -r requirements-ci.txt
+tox                                              # Python 3.12 and 3.14, the shell tests and lint
+tox -e 3.14                                      # one version
+tox -e 3.14 -- tests/test_hard_negatives.py      # one file
 ```
 
-On 21 December 2026, 452 tests pass and 4 are skipped in this copy. The 4 skipped tests, in `tests/test_quality_milestone.py`, need private run archives and gold data that are not published, and they say so in their skip reason. Use Python 3.12 or later for the tests. On Python 3.10 some tests fail, one of them because `score_s3.py` calls `hashlib.file_digest`, which needs 3.11. The offline example above does work on 3.10.
+On 21 December 2026, 453 tests pass and 4 are skipped in this copy. The 4 skipped tests, in `tests/test_quality_milestone.py`, need private run archives and gold data that are not published, and they say so in their skip reason. Use Python 3.12 or later for the tests. On Python 3.10 some tests fail, one of them because `score_s3.py` calls `hashlib.file_digest`, which needs 3.11. The offline example above does work on 3.10.
 
 Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96 GB). See [docs/PIPELINE.md](docs/PIPELINE.md) for the full pipeline, [BOT_SECURITY.md](BOT_SECURITY.md) for attacks on the bot and [DATASET_CARD.md](DATASET_CARD.md) for the data format.
 
@@ -159,14 +161,14 @@ Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96
 
 ## Checks
 
-Every push and pull request runs the checks below with GitHub Actions (see `.github/workflows/`). They need no secrets. The tools are listed in `requirements-ci.txt`, so `pip install -r requirements-ci.txt` gives you all of them except gitleaks, which you can download from its releases page.
+Every push and pull request runs the checks below with GitHub Actions (see `.github/workflows/`). They need no secrets. The tools are listed in `requirements-ci.txt`, so `pip install -r requirements-ci.txt` gives you all of them except gitleaks, which you can download from its releases page. CI runs the tests and linters through `tox`, so the commands live in `tox.toml`.
 
 | Check | What it looks for | Run it yourself |
 |---|---|---|
-| Ruff | Syntax errors, unused names and common bug patterns | `ruff check .` |
-| Shellcheck | Mistakes in the shell scripts | `shellcheck --severity=warning $(git ls-files '*.sh')` |
-| Actionlint | Mistakes in the workflow files | `actionlint` |
-| Tests | All pytest tests on Python 3.12 and 3.14, and the shell tests in `tests/` on 3.14 | the pytest command above, then `for s in tests/test_*.sh; do bash "$s"; done` |
+| Ruff | Syntax errors, unused names and common bug patterns | `tox -e lint` |
+| Shellcheck | Mistakes in the shell scripts | `tox -e lint` |
+| Actionlint | Mistakes in the workflow files | `tox -e lint` |
+| Tests | All pytest tests on Python 3.12 and 3.14, and the shell tests in `tests/` on 3.14 | `tox -e 3.12,3.14,shell` |
 | Bandit | Risky Python calls, medium and high severity only | `bandit -c bandit.yaml -r . -ll -q` |
 | pip-audit | Known vulnerabilities in the test and CI packages | `pip-audit -r requirements-test.txt` |
 | Repo checks | Private files, home paths, personal email addresses, secrets inside the notebook bundles, JSON that does not parse | `python ci/check_repo.py` |

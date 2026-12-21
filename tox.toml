@@ -1,0 +1,29 @@
+# One place for the test and lint setup. CI calls these environments too.
+#
+#   tox                                      everything
+#   tox -e 3.14                              the pytest suite on one Python version
+#   tox -e 3.14 -- tests/test_q4.py          one file, or any other pytest arguments
+requires = ["tox>=4.71.1", "tox-uv>=1.40.1"]  # tox-uv downloads a Python version you do not have
+env_list = ["3.12", "3.14", "shell", "lint"]
+
+[env_run_base]
+package = "skip"
+deps = ["-r requirements-test.txt"]
+set_env = { PYTHONPATH = "tests:." }
+commands = [["python", "-m", "pytest", "-q", "-ra", { replace = "posargs", default = ["tests"], extend = true }]]
+
+[env.shell]
+description = "shell tests in tests/"
+base_python = ["3.14"]
+allowlist_externals = ["bash"]
+commands = [["bash", "-c", 'set -e; for script in tests/test_*.sh; do bash "$script"; done']]
+
+[env.lint]
+description = "ruff, shellcheck and actionlint"
+deps = ["-r requirements-ci.txt"]
+allowlist_externals = ["bash"]
+commands = [
+  ["ruff", "check", "."],
+  ["bash", "-c", "git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning"],
+  ["actionlint"],
+]

@@ -6,12 +6,12 @@ Read the [README](README.md) first. It explains the idea and how the data is mad
 
 ## Setup
 
-You need Python 3.12 or later. The offline example also runs on 3.10, but some tests do not. Make a virtual environment outside the repository, then install the test dependencies:
+You need Python 3.12 or later. The offline example also runs on 3.10, but some tests do not. Make a virtual environment outside the repository, then install the test dependencies and [tox](https://tox.wiki):
 
 ```sh
 python -m venv ~/venvs/rottie
 . ~/venvs/rottie/bin/activate
-pip install -r requirements-test.txt
+pip install -r requirements-test.txt -r requirements-ci.txt
 ```
 
 Check that it works with the offline example. It needs no GPU:
@@ -24,11 +24,15 @@ It prints how many fixture cases it validated and exports them to `/tmp/rottie-o
 
 ## Run the tests
 
+Tests run through tox, as they do in CI. `tox.toml` defines the environments, and tox downloads a Python version you do not have.
+
 ```sh
-PYTHONPATH=tests:. python -m pytest -q tests
+tox                                              # Python 3.12 and 3.14, the shell tests and lint
+tox -e 3.14                                      # one version
+tox -e 3.14 -- tests/test_hard_negatives.py      # one file
 ```
 
-The whole suite takes about 5 minutes. While you work, run only the files you touch:
+The whole suite takes about 5 minutes per Python version. While you work, the quick option is plain pytest in your own environment, on the files you touch:
 
 ```sh
 PYTHONPATH=tests:. python -m pytest -q tests/test_hard_negatives.py
@@ -134,7 +138,6 @@ Rules for good spam situations:
 ## Branches and pull requests
 
 - Branch from `main` with a short name that says what it does, for example `spam-situations`. Do not push to `main`.
-- One topic per pull request. Keep it small enough to read.
 - Write short plain commit messages that say what changed.
 - Before you open the pull request: hooks pass, the tests you touched pass, the notebook is refreshed, and the full suite passes.
 - In the description, say what you added, which files in `configs/` changed, how you checked it, and whether you ran any model.

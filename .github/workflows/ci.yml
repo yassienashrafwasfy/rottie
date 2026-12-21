@@ -31,12 +31,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-ci.txt
       - run: pip install -r requirements-ci.txt
-      - name: Ruff
-        run: ruff check .
-      - name: Shellcheck
-        run: git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning
-      - name: Actionlint
-        run: actionlint
+      - name: Ruff, shellcheck and actionlint
+        run: tox -e lint
 
   test:
     runs-on: ubuntu-24.04
@@ -53,16 +49,13 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: requirements-test.txt
-      - run: pip install -r requirements-test.txt
+          cache-dependency-path: requirements-*.txt
+      - run: pip install -r requirements-ci.txt
       - name: Tests
-        run: PYTHONPATH=tests:. python -m pytest -q -ra tests
+        run: tox -e ${{ matrix.python }}
       - name: Shell tests
         if: matrix.python == '3.14'
-        run: |
-          for script in tests/test_*.sh; do
-            bash "$script"
-          done
+        run: tox -e shell
 
   security:
     runs-on: ubuntu-24.04

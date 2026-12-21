@@ -1,5 +1,5 @@
 # Medium and high findings only (the workflow passes -ll). Tests are not shipped, so they are skipped.
-exclude_dirs: [tests, .git]
+exclude_dirs: [tests, .git, .tox]
 skips:
   - B310  # urlopen is only called with fixed https URLs or the local 127.0.0.1 model servers
   - B108  # fixed /tmp paths are for scratch space on single-user Colab machines

@@ -13,4 +13,5 @@ data_gold/
 
 __pycache__/
 .pytest_cache/
+.tox/
 .ipynb_checkpoints/
