@@ -177,7 +177,9 @@ def launcher(tmp_path, monkeypatch):
     return launcher
 
 
-def test_pinned_install_excludes_python_and_records_versions(tmp_path, monkeypatch):
+@pytest.mark.parametrize("uv_on_path", [True, False])
+def test_pinned_install_excludes_python_and_records_versions(tmp_path, monkeypatch, uv_on_path):
+    monkeypatch.setattr(servers.shutil, "which", lambda *_, **__: "/bin/uv" if uv_on_path else None)
     venv = tmp_path / "venv"
     venv.mkdir()
     monkeypatch.setattr(servers, "VLLM_VENV", venv)
@@ -192,9 +194,16 @@ def test_pinned_install_excludes_python_and_records_versions(tmp_path, monkeypat
     assert venv == executable_dir.parent
     assert "UV_SYSTEM_PYTHON" not in env and "HF_TOKEN" not in env
     commands = [call.args[0] for call in run.call_args_list]
-    assert commands[0] == ["uv", "venv", "--python", "3.12", venv]
+    uv = ["uv"]
+    if not uv_on_path:
+        assert commands.pop(0) == [sys.executable, "-m", "pip", "install", "uv"]
+        uv = [sys.executable, "-m", "uv"]
+    assert commands[0] == [*uv, "venv", "--python", "3.12", venv]
+    assert commands[2][:len(uv) + 2] == [*uv, "pip", "install"]
     assert f"vllm=={servers.VLLM_VERSION}" in commands[2]
     assert "--torch-backend=auto" in commands[2] and "--prerelease=allow" in commands[2]
+    # One bootstrap at most, however many uv commands follow it.
+    assert not any(command[-2:] == ["install", "uv"] for command in commands)
     assert json.loads((tmp_path / "vllm_versions.json").read_text())["torch"] == "2.9.0"
 
 
