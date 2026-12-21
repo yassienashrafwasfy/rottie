@@ -284,10 +284,11 @@ def import_sources(sources, state, output, *, seed, per_source=None, download=fe
             SELECT id FROM items ORDER BY holdout_rank, id LIMIT (SELECT COUNT(*) / 20 FROM items)
         """)
         for split, membership in (("train", "IS NULL"), ("test", "IS NOT NULL")):
+            # membership is a constant from the tuple above, so the f-string cannot carry user input.
             records = db.execute(f"""
                 SELECT item, holdout_rank FROM items LEFT JOIN holdout USING (id)
                 WHERE holdout.id {membership} ORDER BY items.rowid
-            """)
+            """)  # nosec B608
             def split_records():
                 for item, rank in records:
                     case = json.loads(item)

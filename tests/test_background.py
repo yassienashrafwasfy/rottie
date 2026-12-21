@@ -1,6 +1,5 @@
 import json
 from collections import Counter
-from random import Random
 
 import pytest
 

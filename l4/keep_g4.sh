@@ -6,7 +6,7 @@ mkdir -p "$out"; rm -f "$out/READY" "$out/WIN" "$out/SESSION" "$out/OFF" "$out/S
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$out/keep.log"; }
 here() { timeout 30 colab sessions 2>/dev/null | grep -F "[$s]"; }
 # Names of our own G4 sessions, oldest listing first.
-ours() { timeout 30 colab sessions 2>/dev/null | grep -oE "^\[$prefix[a-z0-9-]*\]" | tr -d '[]'; }
+ours() { timeout 30 colab sessions 2>/dev/null | grep -oE "^\[${prefix}[a-z0-9-]*\]" | tr -d '[]'; }
 worker() {
   local name=$prefix-$1 n=0 code
   sleep "$(( ($1 - 1) * 15 ))"

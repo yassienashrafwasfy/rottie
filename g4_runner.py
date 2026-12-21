@@ -16,7 +16,7 @@ from time import monotonic, sleep
 from export_reviewed import checked_rows, family_cases, safe_family
 from generate_pilot import (FAMILY_ATTEMPTS, GENERATION_ERRORS, VARIANTS, DidNotFlip, RelabelContrastError, RejectedReview, assignments,
                             failure_reason, flip_feedback, terminal_flip, mechanism_for, run_family, save_disputes)
-from g4_servers import ROOT, public_env
+from g4_servers import ROOT
 from offline import prefix_cases, PENDING_IMAGES, schema_properties, visible_conversation
 from plan_pilot import check_wording_reuse, pilot_schedule
 from publish_batches import atomic_write, batch_name

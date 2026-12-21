@@ -7,7 +7,6 @@ models predict the label on unseen situations from parts of the chat that should
 import collections
 import json
 import re
-import statistics
 import sys
 from pathlib import Path
 
@@ -119,7 +118,7 @@ def main(folders):
     speakers, words, behaviour, stances = collections.Counter(), [], collections.Counter(), collections.Counter()
     moods, gaps = collections.Counter(), collections.Counter()
     last_link = collections.Counter()
-    background = background_links = background_spicy = background_total = 0
+    background_links = background_spicy = background_total = 0
     versions = collections.Counter()
     rows = []
     for family in load(folders):

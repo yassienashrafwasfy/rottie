@@ -1,4 +1,5 @@
 # Source this file and call bundle_project PROJECT ARCHIVE [EXTRA_TAR_OPTIONS...].
+# shellcheck shell=bash
 bundle_project() {
     local project=$1 archive=$2
     shift 2

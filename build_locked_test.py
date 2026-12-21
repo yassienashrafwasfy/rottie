@@ -10,7 +10,7 @@ import os
 import re
 from collections import defaultdict
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -23,7 +23,7 @@ OPENAI = "https://raw.githubusercontent.com/openai/moderation-api-release/main/d
 CONTEXT = "https://raw.githubusercontent.com/ipavlopoulos/context_toxicity/master/data/"
 X_SENSITIVE = "https://huggingface.co/datasets/cardiffnlp/x_sensitive/resolve/main/test.jsonl"
 CAD = "https://zenodo.org/records/4881008/files/data.zip"
-CAD_DIR = Path("/tmp/claude-1000/s/554510209030/scratchpad/cad-dl")
+CAD_DIR = Path(gettempdir()) / "rottie-cad-dl"
 CAD_FILE = "data/cad_v1_1.tsv"
 OUTPUT = ROOT / "data_test"
 INTENDED = "Locked evaluation only"

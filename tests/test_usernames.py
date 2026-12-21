@@ -1,14 +1,9 @@
 """A username is part of its story, so nothing may rename the speaker who has it."""
 
-import json
-from copy import deepcopy
 
-import pytest
 
 import plan_pilot
 from counterfactual import compare, swap_names
-from fake_g4_server import answer
-from generate_pilot import run_family
 from surface import apply_surface
 from test_hard_negatives import hard_slot, run
 

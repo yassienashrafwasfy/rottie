@@ -79,7 +79,7 @@ pull() {
 }
 
 finish() {
-    local code=$? stopped=0 attempt error
+    local code=$? stopped=0 error
     trap - EXIT
     trap '' INT TERM
     if (( launched && ! final_pull )); then pull 30 || :; fi
@@ -91,7 +91,7 @@ finish() {
         esac
     fi
     if (( allocated )) || [[ -f $scratch/allocated ]]; then
-        for attempt in 1 2 3; do
+        for _ in 1 2 3; do
             if transport 30 stop; then stopped=1; break; fi
         done
         if (( ! stopped )); then
@@ -196,7 +196,7 @@ launched=1
 # The launch may have reached the VM even if this connection drops. Poll the
 # same runtime instead of starting another labeler or allocating a second L4.
 # launch.py refuses an existing directory, so repeating it cannot start two labelers.
-for attempt in 1 2 3 4; do
+for _ in 1 2 3 4; do
     within_cap exec --timeout 60 --env "LABEL_TUNE_ROOT=$remote" --file "$scratch/launch.py" || :
     if within_cap download "$remote/summary.md" "$scratch/launched"; then break; fi
 done

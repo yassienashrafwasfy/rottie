@@ -172,8 +172,9 @@ def check_stories(launcher, work, *, start=None):
         rejected = dict(db.execute("SELECT model, COUNT(*) FROM rejected_replies GROUP BY model"))
     rates = []
     for name in launcher.vllm:
-        total, bad = requests.get(name, 0), rejected.get(name, 0)
+        total, bad = requests.get(name, 0), rejected.get(name, 0)  # nosec B113
         # One miss in a handful of calls says little about the true rate.
+        # The nosec marker below is because requests is a dict here, not the HTTP library.
         if not total or (bad > 1 and bad * 5 >= total):
             raise RuntimeError(f"{name}: {bad}/{total} rejected replies (must be below 20%)")
         rates.append(f"{name} {bad}/{total} rejected")

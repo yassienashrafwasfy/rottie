@@ -12,7 +12,7 @@ from fake_g4_server import answer
 from generate_pilot import run_family
 from image_story import IMAGE_STORIES, MODES, versions
 from offline import schema_properties
-from offline import export, image_slots, visible_conversation
+from offline import export, image_slots
 from plan_pilot import pilot_schedule
 
 def _run_family_v2(*args, **kwargs):
@@ -427,7 +427,6 @@ def test_manifest_splits_pictures_and_never_lets_an_external_one_be_generated(tm
     next(slot for row in tampered for slot in row["images"] if slot["source"] == "generate")["source"] = "external_adult"
     with pytest.raises(ValueError):
         image_manifest.manifest(tampered, {record["family_id"]: record})
-    families = {record["family_id"]: record}
     for name, change in (("S07", lambda r: r.update(topic="S07")), ("strict minor", lambda r: r.update(strict_minor_check=True)),
                          ("reviewer", lambda r: r["teacher_review"].update(sexualizes_minor=True)),
                          ("reject", lambda r: r["teacher_review"].update(disposition="reject")),

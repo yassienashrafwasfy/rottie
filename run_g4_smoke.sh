@@ -40,7 +40,8 @@ if [[ -z "$cudart" ]]; then
     printf 'libcudart.so.12 is missing under %s\n' "$backend_dir" >&2
     exit 1
 fi
-export LD_LIBRARY_PATH="$(dirname "$server"):$(dirname "$cudart"):$backend_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+LD_LIBRARY_PATH="$(dirname "$server"):$(dirname "$cudart"):$backend_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
 if ! devices=$("$server" --list-devices 2>&1) ||
     ! grep -Eq '^[[:space:]]*CUDA[0-9]+:' <<< "$devices"; then
     printf 'llama-server --list-devices failed to list a CUDA device:\n%s\n' "$devices" >&2

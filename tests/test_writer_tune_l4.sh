@@ -123,7 +123,7 @@ run() {
     printf '%s %s: exit %s, cleanup verified\n' "$launcher" "$MODE" "$actual"
 }
 
-run done 5 0
+run "done" 5 0
 run lost 5 0
 run crashed 5 1
 run cap 2 124

@@ -12,7 +12,7 @@ from export_reviewed import safe_family
 from fake_g4_server import assessment_reply
 from generate_pilot import BACKGROUND, RejectedReview, mechanism_for, run_family
 from offline import schema_properties
-from offline import CheckError, export, fixture_cases, verdict, visible_conversation
+from offline import export, fixture_cases, verdict, visible_conversation
 from plan_pilot import (CONFIG, CONSENT, CONSENT_EXPECTED, CONSENT_NEGATIVES, HARD_NEGATIVES, KEY_MESSAGES,
                         MECHANISMS, PLAIN_GAP, SEXTING, check_wording_reuse, held_out_hard_negatives,
                         held_out_inputs, keyed_messages, keyed_wording, pilot_schedule)

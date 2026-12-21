@@ -1,7 +1,6 @@
 """Persistent fake Hub imported as huggingface_hub by the notebook test."""
 
 import os
-import time
 from pathlib import Path
 from types import SimpleNamespace
 

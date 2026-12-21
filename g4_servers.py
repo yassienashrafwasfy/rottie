@@ -16,7 +16,7 @@ from pathlib import Path
 from socket import create_connection
 from threading import BoundedSemaphore, Lock
 from time import monotonic, sleep
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from inference import LLAMA_THINKING_ALLOWANCE, draft_args
