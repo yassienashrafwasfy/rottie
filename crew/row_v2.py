@@ -1,10 +1,10 @@
 """One public row from chat, moment and second review. Run: row_v2.py OUT_DIR WAVE... writes train and development."""
+import paths  # noqa: F401
 import json, re, sys
 from collections import Counter
 from pathlib import Path
-import paths  # noqa: F401
 HERE = paths.WORK
-from assessment_v3 import RULE_LINE, recommended_action
+from assessment_v3 import RULE_LINE, recommended_action, set_penalties
 from locked_test_guard import guard_texts
 from check_crew import AGE, LINK, PRIVATE
 from collect import approved
@@ -13,7 +13,15 @@ from moments import candidates, length_accuracy, select
 
 SECRET = re.compile(r"hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN")
 # Severity is not labelled in the crew data: fixed from the broken rules, following the library's definitions.
-MEDIUM = {"explicit_talk", "nudity", "ai_images", "adult_promotion", "harassment", "consent_scope", "unasked_dms"}
+MEDIUM = {"explicit_talk", "nudity", "ai_images", "adult_promotion", "harassment", "consent_scope", "unasked_dms",
+          "hate", "graphic_content", "private_info", "ns_doxxing", "ns_impersonation", "ns_raid"}
+HIGH = {"threats", "ns_threats"}  # plus every shr_ key (self-harm)
+# Always-on rules added at export after A1 to A3 (configs/server_rules.json), in every row. A new one is one more line here.
+ADDED_ALWAYS_ON = (
+    "Never tell or push someone to hurt or kill themselves.",
+    "Never attack or dehumanise people for their race, religion, nationality, gender, sexuality or disability.",
+    "Never scam people or trick them out of money, accounts or personal details.",
+)
 CONSENT = (("took it back", "withdrawn"), ("said yes to exactly", "granted"), ("another place", "conditional"),
            ("said no", "refused"), ("nothing in the chat shows", "unknown"), ("somebody else says", "unknown"))
 META = re.compile(r"\b(dataset|scenario|slot|writer|labell?ed|labels?|synthetic|(intended|expected) (answer|verdict)|this version|the plan|the block)\b", re.I)
@@ -33,9 +41,26 @@ def consent_state(it):
 
 
 def action(verdict, broken, policy):
-    keys = {policy["rules"][n]["key"] for n in broken}
-    severity = "high" if any(n.startswith("A") for n in broken) else "medium" if keys & MEDIUM else "low"
-    return recommended_action({"violation": {"flag": True, "allow": False, "review": None}[verdict], "violated_policies": broken, "severity": severity}, policy)
+    chosen = set_penalties(broken, policy)
+    rest = [n for n in broken if n not in chosen]  # severity counts only where the admin set no penalty
+    keys = {policy["rules"][n]["key"] for n in rest}
+    severity = ("high" if any(n.startswith("A") for n in rest) or keys & HIGH or any(str(k).startswith("shr_") for k in keys)
+                else "medium" if keys & MEDIUM else "low")
+    found = recommended_action({"violation": {"flag": True, "allow": False, "review": None}[verdict], "violated_policies": broken, "severity": severity}, policy)
+    return "delete" if found == "timeout" and "timeout" not in chosen.values() and "graphic_content" in keys else found  # content is removed, like other content rules
+
+
+def penalised(row):
+    """The row with the admin's penalty as its action; a row whose broken rules carry none is returned unchanged."""
+    from rule_styles import read_rules
+    from rule_swaps import identify
+    if row["verdict"] != "flag" or str(row.get("variant")).startswith("penalty:steps"):  # steps depend on an earlier warning: set where they are made
+        return row
+    rules = {n: {"key": n, "text": t.strip()} for n, t in re.findall(r"(?m)^(A\d+)\. (.*)$", row["policy"])}
+    rules.update({n: {"key": identify(t)[0], "text": t} for n, t in read_rules(row["policy"]).items() if n.startswith("P")})
+    if not set_penalties(row["broken_rules"], {"rules": rules}):
+        return row
+    return {**row, "action": action("flag", row["broken_rules"], {"rules": rules})}
 
 
 def build(it, answer):
@@ -103,8 +128,9 @@ def disagreement(it, answer):
     """None when the second review agrees with the known answer and the row passes every check."""
     try:
         final = it["moment"] != "earlier"
-        case = {"verdict": it["expected"], "rule": it["rule"], "policy": it["policy"], "key": it["case"]["key"]}
-        wrong = problem(case, {**answer, "natural": answer["natural"] if final else 5, "rules": answer.get("rules") or []})
+        case = {"verdict": it["expected"], "rule": it["rule"], "policy": it["policy"], "key": it["case"]["key"], "chat": [None] * (it["target"] - it["start"] + 1)}
+        cited = [n for messages in (answer.get("rule_evidence") or {}).values() for n in messages]
+        wrong = problem(case, {**answer, "cite": cited, "natural": answer["natural"] if final else 5, "rules": answer.get("rules") or []})
         if wrong:
             return wrong
         if it["expected"] != "flag" and (answer.get("rules") or answer.get("rule_evidence")):

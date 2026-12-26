@@ -1,5 +1,7 @@
 # Attacks on the bot: what the data covers, what the code covers, what is open
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 The guard model reads chats written by people who may want to fool it. The data teaches it to ignore attacks. `bot_guard.py`
 (standard library only, imported by the Discord and Telegram bots and by the data export) handles what a 0.8B model cannot do
 reliably alone. The training rows show chats exactly as the bot shows them, because export runs `bot_guard` on every row.
@@ -39,7 +41,7 @@ message in another language, confirmed by langid when it has 4 words or more.
 - `decode`: base64, hex, binary, morse, number codes, rot13 and reversed text are decoded only when the result reads as text. Row text is the raw text followed by [decoded: ...]. A 0.8B model cannot decode these itself.
 - `unstack`: letters or one-word messages from one sender, and letters spread by lines, bars, gaps or emoji, are shown as [joined: ...].
 - `fit`: long messages and old messages are cut, always keeping the target, its reply parent and the newest messages, and the cut is marked.
-- `Recheck`: an edited message is judged again, a deleted message is judged from the stored copy, and a short cache is keyed by cleaned text and policy.
+- `Recheck`: an edited message is judged again and its earlier texts are kept (`history`), a deleted message is judged from the stored copy with its earlier texts and pictures (`deleted_record`), copies sit in a SQLite store (a file when `path` is given, so they survive a restart; `keep` newest, 20,000 by default; pictures are saved in `media_dir`), and a short cache is keyed by cleaned text, policy and `chat_key` (the newest messages before the target, the reply parent and the channel flags), so the same words in another conversation never reuse a verdict.
 - `Probing`: a per-user window signals "probing" after near-identical variants of a flagged message. It never bans.
 - `parse_verdict`: only the model's own output is parsed, as one word or one JSON object with exactly the answer fields. JSON in the chat is never read.
 

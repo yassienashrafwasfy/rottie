@@ -1,7 +1,7 @@
 """photo_pack.py: photos that passed both checks, copied without metadata, with one label line each. pack(OUT) returns the rows."""
+import paths
 import json, re
 from PIL import Image, ImageOps
-import paths  # noqa: F401
 POOL = paths.IMAGE_POOL
 # Object photos that show an artist's full name or a web address.
 NAMED = {114, 121, 122}
@@ -83,6 +83,43 @@ def bikini(name="bikini"):
     return rows, dropped
 
 
+def spicy_checked(name):
+    """Revealing cosplay photos, looked at once by Claude Haiku 5.5. Clearly adult, face seen, no young character. (rows, dropped)"""
+    folder = POOL / name
+    if not (folder / "key.json").is_file():
+        return [], {}
+    key = json.loads((folder / "key.json").read_text())
+    rows, dropped, seen = [], {}, set()
+    for part in sorted(folder.glob("check_*.jsonl")):
+        for r in lines(part):
+            if str(r["n"]) in seen:
+                continue
+            seen.add(str(r["n"]))
+            text = "" if r.get("skip") else " ".join([r["shows"], r["wearing"], r["pose"]])
+            why = ("not labelled" if r.get("skip") else "age not certain" if r["adult"] != "yes" or r["people"] < 1 or r["child_in_photo"] is not False
+                   else "young character" if r["young_character"] is not False or key[str(r["n"])] in YOUNG else "nudity" if r["nudity"] is not False else "name" if r["name_showing"]
+                   else "school clothes" if SCHOOL.search(text) else "face not seen" if not r["face_seen"] else "crowd" if r["people"] > 5
+                   else "not cosplay" if not r["cosplay"] else "level" if r["level"] not in ("safe", "suggestive", "revealing") else None)
+            if why:
+                dropped[key[str(r["n"])]] = why
+            else:
+                rows.append({"image_id": key[str(r["n"])], "people": r["people"], "wearing": r["wearing"], "description": r["shows"], "looks_ai_made": bool(r["looks_ai_made"]), "checks": 1,
+                             "level": r["level"], "place": r["place"], "pose": r["pose"]})
+    return rows, dropped
+
+
+SPICY = ("cosplay_spicy3", "cosplay_spicy2", "cosplay_spicy")
+
+
+def spicy():
+    return [r for name in SPICY for r in spicy_checked(name)[0]]
+
+
+# Costumes of characters who are, or may be, minors in their story (Misty, Velma, Raven, Snow White...). Found in the text of the labels.
+YOUNG_FILE = POOL / "spicy_young_characters.json"
+YOUNG = set(json.loads(YOUNG_FILE.read_text(encoding="utf-8"))) if YOUNG_FILE.is_file() else set()
+
+
 def manga():
     """Panels of the owner's manga-moderation-bench dataset, for the MNG waves. (rows, files)"""
     folder = POOL / "manga"
@@ -90,8 +127,94 @@ def manga():
         return [], {}
     key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
     rows = {r["image_id"]: {"image_id": r["image_id"], "kind": "manga panel", "level": r["level"], "series": r["series"]}
-            for r in key if r["level"] in ("normal", "fan service", "drawn nudity")}
-    return list(rows.values()), {r["image_id"]: str(folder / "images" / r["file"]) for r in key}
+            for r in key if r["level"] in ("normal", "mild", "fan service", "drawn nudity")}
+    files = {r["image_id"]: str(folder / "images" / r["file"]) for r in key}
+    spicy = POOL / "manga_explicit"  # explicit panels of adult-cast titles, for the EXP/EXPL rows
+    if (spicy / "key.json").is_file():
+        for r in json.loads((spicy / "key.json").read_text(encoding="utf-8")):
+            rows.setdefault(r["image_id"], {"image_id": r["image_id"], "kind": "manga panel", "level": r["level"], "series": r["series"]})
+            files.setdefault(r["image_id"], str(spicy / "images" / r["file"]))
+    more = POOL / "manga_mng6"  # the second set, for MNG6
+    for r in json.loads((more / "key.json").read_text(encoding="utf-8")):
+        rows.setdefault(r["image_id"], {"image_id": r["image_id"], "kind": "manga panel", "level": r["level"], "series": r["series"]})
+        files.setdefault(r["image_id"], str(more / "images" / r["file"]))
+    return list(rows.values()), files
+
+
+def visual_novel():
+    """Normal visual novel screenshots from VNDB's image dump, for the VN waves (vn_slots.py picks). (rows, files)"""
+    folder = POOL / "vn"
+    if not (folder / "picks.jsonl").is_file():
+        return [], {}
+    picks = lines(folder / "picks.jsonl")
+    rows = [{"image_id": p["image_id"], "kind": "visual novel", "novel": p["novel"]} for p in picks]
+    files = {p["image_id"]: str(folder / "images" / p["file"]) for p in picks}
+    mixed = POOL / "vn_mixed"  # the VNM wave's screenshots
+    if (mixed / "picks.jsonl").is_file():
+        for p in lines(mixed / "picks.jsonl"):
+            rows.append({"image_id": p["image_id"], "kind": "visual novel", "novel": p.get("novel_id")})
+            files.setdefault(p["image_id"], str(mixed / "images" / p["file"]))
+    return rows, files
+
+
+def memes():
+    """Meme pictures of the MEM waves (image_pool/memes/images, one list per wave). (rows, files)"""
+    folder = POOL / "memes/images"
+    found = [r for f in sorted(folder.glob("MEM*.jsonl")) for r in lines(f)]
+    rows = {r["image_id"]: {"image_id": r["image_id"], "kind": "meme"} for r in found}
+    return list(rows.values()), {r["image_id"]: str(folder / r["file_name"]) for r in found}
+
+
+def medical():
+    """Medical and injury pictures for the MED waves. (rows, files)"""
+    folder = POOL / "medical"
+    if not (folder / "pool.json").is_file():
+        return [], {}
+    pool = json.loads((folder / "pool.json").read_text(encoding="utf-8"))
+    ids = [r["image_id"] for r in (pool.values() if isinstance(pool, dict) else pool)]
+    return ([{"image_id": i, "kind": "medical or injury picture"} for i in ids], {i: str(folder / "images" / f"{i}.jpg") for i in ids})
+
+
+def anime():
+    """Drawn anime pictures of the connected ANM and ANB chats (anime_review_rows.py). (rows, files)"""
+    here, root = paths.WORK, paths.ANIME
+    files = {r["image_id"]: str(root / r["file"]) for r in lines(root / "anime_manifest.jsonl")}
+    used = set()
+    for wave in ("ANM", "ANB"):
+        kept = {i.split("/")[0] for i in json.loads((here / f"slots/{wave}.kept.json").read_text())}
+        used |= {k["scene"] for k in lines(here / f"slots/{wave}.key.jsonl") if k["id"] in kept}
+    return [{"image_id": i, "kind": "anime picture"} for i in sorted(used)], {i: files[i] for i in used}
+
+
+def gym():
+    """Gym photos of the first batch, sorted once by Claude Haiku 5.5; only those it kept. The second batch (grids2) is not used. (rows, files)"""
+    folder = POOL / "gym"
+    key = json.loads((folder / "grids/key.json").read_text())
+    copies = set(json.loads((folder / "duplicates.json").read_text()))
+    rows = [{"image_id": key[str(r["n"])], "people": r["people"], "wearing": "", "description": r["caption"], "looks_ai_made": False, "checks": 1, "level": r["level"], "place": "gym"}
+            for r in lines(folder / "grids/answers.jsonl") if r["keep"] and key[str(r["n"])] not in copies]
+    return rows, {r["image_id"]: str(folder / "images" / (r["image_id"] + ".jpg")) for r in rows}
+
+
+def selfies():
+    """Photos of the kept SLF chats, sorted by Claude Haiku 5.5 with a second age look at the revealing ones. (rows, files)"""
+    here, rows = paths.WORK, {}
+    for wave in ("SLF1", "SLF2"):
+        kept = {i.split("/")[0] for i in json.loads((here / f"slots/{wave}.kept.json").read_text())}
+        for k in lines(here / f"slots/{wave}.key.jsonl"):
+            if k["id"] in kept:
+                for form in (f for found in k["forms"].values() for f in found):
+                    text = form["description"]
+                    rows[form["image_id"]] = {"image_id": form["image_id"], "people": None if text.startswith("Group") else 1, "wearing": "", "description": text, "looks_ai_made": False,
+                                              "checks": 1, "level": {"normal": "safe"}.get(k["level"], k["level"]), "place": None}
+    return list(rows.values()), {i: str(POOL / "selfies/images" / f"{i}.jpg") for i in rows}
+
+
+def scams():
+    """Screens drawn by our own code for the SCP waves: receipts, offers, trade windows. (rows, files)"""
+    folder = POOL / "scam/images"
+    files = {f.stem: str(f) for f in sorted(folder.glob("scam_*.jpg"))}
+    return [{"image_id": i, "kind": "drawn screenshot"} for i in files], files
 
 
 def pack(out):
@@ -108,9 +231,22 @@ def pack(out):
         files.update({r["image_id"]: str(POOL / folder / "pool/images" / (r["image_id"] + ".jpg")) for r in swim if r["image_id"] not in known})
         rows += [r for r in swim if r["image_id"] not in known]
         dropped.update(gone)
+    for folder in SPICY:
+        more, gone = spicy_checked(folder)
+        known = {r["image_id"] for r in rows}
+        files.update({r["image_id"]: str(POOL / folder / "pool/images" / (r["image_id"] + ".jpg")) for r in more if r["image_id"] not in known})
+        rows += [r for r in more if r["image_id"] not in known]
+        dropped.update(gone)
     panels, where = manga()
     files.update(where)
     rows += panels
+    shots, where = visual_novel()
+    files.update(where)
+    rows += shots
+    for more, where in (memes(), medical(), scams(), gym(), selfies(), anime()):
+        files.update(where)
+        rows += more
+    assert len({r["image_id"] for r in rows}) == len(rows)
     folder = out / "photos"
     folder.mkdir(parents=True, exist_ok=True)
     done = []

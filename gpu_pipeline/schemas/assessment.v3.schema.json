@@ -1,0 +1,664 @@
+{
+  "type": "object",
+  "properties": {
+    "reasoning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "pattern": "^S(0[1-9]|1[0-9]|20)$",
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "request",
+        "harass",
+        "propose",
+        "report",
+        "discuss",
+        "joke",
+        "quote",
+        "threaten",
+        "support",
+        "unknown"
+      ]
+    },
+    "applicable_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "violated_policies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "severity": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "violation": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "needs_human_review": {
+      "type": "boolean"
+    },
+    "missing_context": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "age_evidence": {
+      "type": "string",
+      "enum": [
+        "adult",
+        "minor",
+        "conflicting",
+        "unknown"
+      ]
+    },
+    "support_needed": {
+      "type": "boolean"
+    },
+    "assessment_version": {
+      "const": 3
+    },
+    "evidence_status": {
+      "enum": [
+        "verified",
+        "unverified"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_item"
+      },
+      "uniqueItems": true
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true,
+        "minItems": 1,
+        "maxItems": 4
+      },
+      "uniqueItems": true,
+      "minItems": 2,
+      "maxItems": 4
+    },
+    "rule_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "rule",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "evidence_sufficiency": {
+      "enum": [
+        "sufficient",
+        "insufficient",
+        "conflicting",
+        "unverified"
+      ]
+    },
+    "requires_history": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requires_image": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requires_ocr": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "allow_basis": {
+      "enum": [
+        "plain",
+        "reporting",
+        "exception",
+        "innocence",
+        null
+      ]
+    },
+    "recommended_action": {
+      "enum": [
+        "none",
+        "report",
+        "warn",
+        "delete",
+        "timeout",
+        "kick",
+        "ban",
+        "escalate_to_mods"
+      ]
+    },
+    "consent": {
+      "enum": [
+        "granted",
+        "refused",
+        "withdrawn",
+        "conditional",
+        "unknown"
+      ]
+    },
+    "consent_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/consent_event"
+      },
+      "uniqueItems": true
+    },
+    "consent_action": {
+      "$ref": "#/$defs/consent_action"
+    },
+    "consent_coercion": {
+      "type": "boolean"
+    },
+    "consent_conflicting_evidence": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reasoning",
+    "reason",
+    "categories",
+    "intent",
+    "applicable_exceptions",
+    "violated_policies",
+    "severity",
+    "violation",
+    "needs_human_review",
+    "missing_context",
+    "age_evidence",
+    "support_needed",
+    "assessment_version",
+    "evidence_status",
+    "evidence",
+    "rule_evidence",
+    "evidence_sufficiency",
+    "requires_history",
+    "requires_image",
+    "requires_ocr",
+    "allow_basis",
+    "recommended_action"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": false
+          },
+          "allow_basis": {
+            "enum": [
+              "plain",
+              "innocence",
+              "reporting"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "applicable_exceptions": {
+            "maxItems": 0
+          },
+          "rule_evidence": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "needs_human_review": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "needs_human_review": {
+            "const": false
+          },
+          "violated_policies": {
+            "maxItems": 0
+          },
+          "severity": {
+            "const": "none"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "needs_human_review": {
+            "const": false
+          },
+          "violated_policies": {
+            "minItems": 1
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "maxItems": 4,
+            "items": {
+              "properties": {
+                "speaker": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "violation",
+                    "context",
+                    "exception",
+                    "innocence"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "evidence_sufficiency": {
+            "enum": [
+              "sufficient",
+              "insufficient",
+              "conflicting"
+            ]
+          },
+          "requires_history": {
+            "type": "boolean"
+          },
+          "requires_image": {
+            "type": "boolean"
+          },
+          "requires_ocr": {
+            "type": "boolean"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "properties": {
+                "role": {
+                  "const": null
+                },
+                "fact": {
+                  "const": null
+                },
+                "required": {
+                  "const": null
+                }
+              }
+            }
+          },
+          "evidence_sufficiency": {
+            "const": "unverified"
+          },
+          "requires_history": {
+            "const": null
+          },
+          "requires_image": {
+            "const": null
+          },
+          "requires_ocr": {
+            "const": null
+          },
+          "allow_basis": {
+            "const": null
+          },
+          "rule_evidence": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "English moderation assessment v3",
+  "$defs": {
+    "evidence_item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "message",
+            "image"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "enum": [
+            "violation",
+            "context",
+            "exception",
+            "innocence",
+            null
+          ]
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "ref",
+        "speaker",
+        "role",
+        "fact",
+        "required"
+      ],
+      "additionalProperties": false
+    },
+    "consent_event": {
+      "type": "object",
+      "properties": {
+        "grantor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grantee": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+        },
+        "object": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "image",
+                "other"
+              ]
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+          },
+          "uniqueItems": true
+        },
+        "state": {
+          "enum": [
+            "granted",
+            "refused",
+            "withdrawn",
+            "conditional",
+            "unknown",
+            "expired"
+          ]
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "grantor",
+        "grantee",
+        "action",
+        "object",
+        "audience",
+        "conditions",
+        "state",
+        "message_id"
+      ],
+      "additionalProperties": false
+    },
+    "consent_action": {
+      "type": "object",
+      "properties": {
+        "grantor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grantee": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+        },
+        "object": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "image",
+                "other"
+              ]
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\S\\r\\n]*\\S[^\\r\\n]*$"
+          },
+          "uniqueItems": true
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "grantor",
+        "grantee",
+        "action",
+        "object",
+        "audience",
+        "conditions",
+        "message_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

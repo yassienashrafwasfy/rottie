@@ -1,5 +1,7 @@
 # Long chats
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 The judge sees up to 10,000 estimated tokens: at most 2,000 of memory, then the newest messages, the target and its reply
 parent. A chat that fits the window loses nothing. Memory costs only what it holds: the newest messages get the rest (less
 600 for a fetched parent once something has been cut). Each time about 1,000 tokens leave, a selector reads them once and

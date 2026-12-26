@@ -29,7 +29,15 @@ Optional:
 - **Extra rows:** add `--extras` in step 7 for long chats, changed spellings and attempts to give the bot orders. Long chats that need a summary wait for one (**Claude**, `PROMPT_SUMMARY.txt`, see `long_crew.py`).
 - **Reasons (Claude):** `reasons.py` with `PROMPT_REASONS.txt` and `PROMPT_REASONS_REVIEW.txt`. Rows without one stay empty.
 - **Picture chats:** `image_slots.py`, `photo_slots.py`, `cosplay_slots.py`, `bikini_slots.py` or `manga_slots.py` plan them, each with its own `PROMPT_WRITER_*.txt`. Photo and panel waves need your own pictures and labels under `ROTTIE_DATA/image_pool`. None come with this repository.
-- **Upload:** `push_crew.py` builds Parquet files and a dataset card, and uploads only with `--push`. It needs the image pool and is set to the author's Hugging Face account, so change `OWNER` first.
+- **Upload:** `push_crew.py` builds Parquet files and a dataset card, and uploads only with `--push`. It replaces the files of the dataset with your build, needs the image pool and is set to the author's Hugging Face account, so change `OWNER` first.
+
+## Other files
+
+- `image_form.py build` writes `image_forms_v4.json`, the picture situations that `image_slots.py` uses. It is made from `gpu_pipeline/configs/` the first time it is needed and is ignored by git.
+- `rule_styles.py` and `rule_swaps.py` rewrite server rules in other styles and make copies of a chat under other rules.
+- `picture_type.py` sorts pictures into types, `dataset_report.py` counts what a build holds, and `evaluate_suites.py` scores a model on test suites.
+- [rounds/](rounds/README.md) has the scripts of single rounds, sorted by topic.
+- `paths.py` holds every folder the scripts use.
 
 ## Models
 

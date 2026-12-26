@@ -411,6 +411,8 @@ def add_families(records):
 
 
 def load():
+    if not OUT.is_file():  # built from the configs, so it is not in the repository
+        main("build")
     return json.loads(OUT.read_text(encoding="utf-8"))["items"]
 
 

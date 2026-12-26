@@ -1,5 +1,7 @@
 # Fandom coverage (anime, manga, gaming)
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 Draft, written 2026-12-21. Not wired into any planner or generator. No model ran.
 
 ## Files

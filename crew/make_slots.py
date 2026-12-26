@@ -9,7 +9,7 @@ import plan_pilot as plan
 from server_policy import LIBRARY, numbered_rules, server_policy, render, wordings
 
 HERE = paths.CREW
-PROJECT = paths.REPO
+PROJECT = paths.PIPELINE
 MIX = {"ordinary": 20, "situation": 17, "new_plot": 9, "tricky": 5, "flip": 5, "unclear": 10, "consent": 3}
 SETS = {"gaming": 4, "fandom": 4, "cosplay": 3, "sexting": 2, "solicitation": 2, "promo": 2}
 UNSAFE = re.compile(r"\b(kids?|child\w*|teen\w*|minors?|school\w*|underage|young\w*|years? old|1[0-7]|age|ages|daughter|son|nephew|niece|student\w*|parents?|mom|dad)\b", re.I)

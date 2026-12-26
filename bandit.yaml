@@ -1,5 +1,6 @@
 # Medium and high findings only (the workflow passes -ll). Tests are not shipped, so they are skipped.
-exclude_dirs: [tests, .git, .tox]
+# crew/rounds holds scripts of finished waves that are not run any more. Some load each other with exec.
+exclude_dirs: [tests, gpu_pipeline/tests, crew/rounds, .git, .tox]
 skips:
   - B310  # urlopen is only called with fixed https URLs or the local 127.0.0.1 model servers
   - B108  # fixed /tmp paths are for scratch space on single-user Colab machines

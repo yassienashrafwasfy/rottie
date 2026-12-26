@@ -2,26 +2,26 @@
 #
 #   tox                                      everything
 #   tox -e 3.14                              the pytest suite on one Python version
-#   tox -e 3.14 -- tests/test_q4.py          one file, or any other pytest arguments
+#   tox -e 3.14 -- gpu_pipeline/tests/test_q4.py          one file, or any other pytest arguments
 requires = ["tox>=4.71.1", "tox-uv>=1.40.1"]  # tox-uv downloads a Python version you do not have
 env_list = ["3.12", "3.14", "shell", "lint"]
 
 [env_run_base]
 package = "skip"
 deps = ["-r requirements-test.txt"]
-set_env = { PYTHONPATH = "tests:." }
+set_env = { PYTHONPATH = "gpu_pipeline/tests:gpu_pipeline" }
 commands = [
-  ["python", "-m", "pytest", "-q", "-ra", { replace = "posargs", default = ["tests"], extend = true }],
+  ["python", "-m", "pytest", "-q", "-ra", { replace = "posargs", default = ["gpu_pipeline/tests"], extend = true }],
   # Separate runs: these folders import their own modules by name. Neither needs a network or private data.
   ["python", "-m", "pytest", "-q", "-ra", "crew"],
   ["python", "-m", "pytest", "-q", "-ra", "image_sources"],
 ]
 
 [env.shell]
-description = "shell tests in tests/"
+description = "shell tests in gpu_pipeline/tests/"
 base_python = ["3.14"]
 allowlist_externals = ["bash"]
-commands = [["bash", "-c", 'set -e; for script in tests/test_*.sh; do bash "$script"; done']]
+commands = [["bash", "-c", 'set -e; for script in gpu_pipeline/tests/test_*.sh; do bash "$script"; done']]
 
 [env.lint]
 description = "ruff, shellcheck and actionlint"

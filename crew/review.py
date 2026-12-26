@@ -1,10 +1,11 @@
 """review.py blind WAVE: write shuffled chats without answers. review.py score WAVE: compare the reviewer with the plan."""
+import paths
 import json, sys
 from collections import Counter
 from random import Random
-import paths  # noqa: F401
 from check_crew import norm, slot_errors
 HERE = paths.WORK
+SCAM_KEYS = {"scams", "scam_always", "ns_scams"}  # server rules that say the same as always-on rule A6
 
 
 def cases(wave):
@@ -25,6 +26,8 @@ def cases(wave):
                     verdict, rule = key["answers"][name]
                     if policy_name == "other":
                         verdict, rule = "allow", None
+                    if policy_name == "vague":  # the rule does not say whether something this mild breaks it
+                        verdict = "review"
                     yield {"id": f"{row['id']}/{name}/{policy_name}", "slot": slots[row["id"]], "key": key, "chat": chat,
                            "policy": policy, "verdict": verdict, "rule": rule, "cite": row.get("cite", {}).get(name, []), "writer": file.stem[-3:]}
 
@@ -77,8 +80,15 @@ def problem(case, answer):
         wanted = {n for n, r in case["policy"]["rules"].items() if r["key"] == case["rule"]} | ({case["rule"]} if case["rule"] in ("A2", "A3") else set())
         if case["key"]["kind"] == "consent":
             wanted |= {"A2", "A3"} | {n for n, r in case["policy"]["rules"].items() if r["key"] in ("consent_scope", "harassment")}
+        if case["key"].get("cat") == "sextortion":  # either always-on rule covers it
+            wanted |= {"A2", "A3"}
+        wanted |= {n for n, r in case["policy"]["rules"].items() if r["key"] in case["key"].get("also", ())}
+        if case["rule"] in SCAM_KEYS:
+            wanted.add("A6")
         if not wanted & set(answer["rules"]):
             return "other rule"
+        if len(case["chat"]) not in answer["cite"]:
+            return "last message not cited"
     return None
 
 

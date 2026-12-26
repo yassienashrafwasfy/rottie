@@ -1,26 +1,53 @@
 """collect.py WAVE...: gather approved chats of all waves, drop repeats, print honest totals and shortcut checks."""
-import sys, math
+import paths
+import json, sys, math
 from collections import Counter, defaultdict
-import paths  # noqa: F401
 from locked_test_guard import guard_texts
 from check_crew import norm
 from review import judged, problem
+HERE = paths.WORK
+
+
+def left_out():
+    """Cases taken out by hand: (case ids, base ids {slot}/{version} that go under every policy)."""
+    cases = {c for f in (HERE / "slots").glob("*.drop.json") for c in json.loads(f.read_text(encoding="utf-8"))["cases"]}
+    cases |= set(paths.note("hat_drop.txt").split())
+    bases = {x.split()[0] for x in paths.note("meme_leave_out.txt").splitlines() if x.strip()}
+    return cases, bases
+
+
+def kept_list(wave):
+    """Newer rounds name the chats they keep (slots/WAVE.kept.json); None for the others."""
+    file = HERE / f"slots/{wave}.kept.json"
+    return set(json.loads(file.read_text(encoding="utf-8"))) if file.is_file() else None
 
 
 def approved(waves):
     seen_chats, line_owner, rows, dropped = set(), {}, [], Counter()
+    cases, bases = left_out()
+    medical = set(paths.note("MED.keep").split())
     for wave in waves:
+        kept = kept_list(wave)
         for case, answer in judged(wave):
             reason = problem(case, answer)
             if reason:
                 dropped[reason] += 1
+                continue
+            if kept is not None and case["id"] not in kept:
+                dropped["not in the kept list"] += 1
+                continue
+            if case["id"] in cases or case["id"].rsplit("/", 1)[0] in bases:
+                dropped["left out by hand"] += 1
+                continue
+            if wave.startswith("MED") and case["id"] not in medical:
+                dropped["not in MED.keep"] += 1
                 continue
             try:
                 guard_texts(m[1] for m in case["chat"])
             except ValueError:
                 dropped["matches locked test text"] += 1
                 continue
-            slot = case["key"]["id"]
+            slot = case["key"].get("text_of") or case["key"]["id"]  # the same text may come back under other rules
             body = " | ".join(norm(m[1]) for m in case["chat"])
             chat_key = (body, case["policy"]["rendered"])
             if chat_key in seen_chats:

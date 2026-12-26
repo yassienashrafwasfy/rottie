@@ -111,7 +111,7 @@ def test_describe_and_export(made, tmp_path, monkeypatch):
         (tmp_path / "photos" / name).write_bytes(b"made up")
         photos.append({"file_name": name, "image_id": key["situation"], "kind": "manga panel", "level": key["level"], "series": key["series"]})
     push_crew.write_tables(tmp_path, public, photos)
-    table = push_crew.pq.read_table(tmp_path / "train.parquet").to_pylist()
+    table = push_crew.pq.read_table(tmp_path / "multimodal/train.parquet").to_pylist()
     for r in table:
         item = r["images"][0]
         assert item["kind"] == "manga panel" and item["level"] and item["series"]

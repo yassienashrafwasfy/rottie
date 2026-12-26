@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 SELF = "ci/check_repo.py"
-SKIP_TEXT = {SELF, "configs/locked_test_hashes.sha256"}  # the script holds the patterns; the hash list is 53k hex lines
+SKIP_TEXT = {SELF, "gpu_pipeline/configs/locked_test_hashes.sha256"}  # the script holds the patterns; the hash list is 53k hex lines
 PRIVATE_PATH = re.compile(
     r"^(run|drafts|data_test|data_gold)/|\.sqlite|\.gguf$|\.token$|credentials[^/]*\.json$"
     r"|(^|/)\.env(\.(?!example$|sample$)[^/]+)?$|(^|/)\.claude/")

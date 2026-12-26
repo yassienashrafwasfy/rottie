@@ -9,3 +9,7 @@ ignore = [
     "B905",  # zip(strict=) is a style choice
     "B007",  # an unused loop name is harmless
 ]
+
+[lint.per-file-ignores]
+# Scripts of finished waves, kept as they ran. Some load each other's code with exec, so names look undefined here.
+"crew/rounds/**" = ["F", "B"]

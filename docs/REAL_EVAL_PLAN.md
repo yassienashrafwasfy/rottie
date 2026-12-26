@@ -1,5 +1,7 @@
 # Real chat test plan
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 Nothing here has been run. The locked tests today are generic toxicity sets; none is Discord.
 
 ## 1. Human-labeled Discord test

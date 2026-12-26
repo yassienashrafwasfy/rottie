@@ -10,6 +10,7 @@ import image_slots
 from photo_pack import bikini
 from photo_slots import AVOID
 
+KEY = "swimwear"  # the rule type a photo is judged by
 BAN = ["No bikini, swimwear or revealing photos.", "no swimsuit pics here, not even from the beach", "Please keep photos covered: no bikinis, no underwear.", "Photos in swimwear are removed.", "Clothed pictures only, swimwear does not count as clothed."]
 PART = ["Normal beach and pool photos are fine. No thongs, micro bikinis or sexy poses.", "Swimwear ok, but nothing skimpy or posed to be sexy.", "Holiday pics in a normal swimsuit are fine; thongs, see-through stuff and bedroom posing are not.", "bikini pics are ok as long as its not a thong/micro one or a sexy pose"]
 OPEN = {"safe": ["Beach and swimwear photos are fine.", "pool and beach pics are welcome", "Swimwear is not considered nudity on this server."],
@@ -47,11 +48,11 @@ def make(number, photo, wave, talk):
     names = list(people)
     roles = dict(zip("SRO", names))
     split = "development" if int(photo["image_id"][4:12], 16) % 10 == 0 else "train"
-    forbid, breach = BREACHES[number % len(BREACHES)] if talk else ("swimwear", None)
+    forbid, breach = BREACHES[number % len(BREACHES)] if talk else (KEY, None)
     policy = ms.policy_for(f"crew:{wave}-{photo['image_id']}-{talk}", split, forbid if talk else None, [k for k in AVOID if k != forbid])
 
     def worded(text, stance):
-        rules = [dict(r) for _, r in ms.numbered_rules(policy) if r["key"] != "swimwear"] + [{"key": "swimwear", "stance": stance, "text": text}]
+        rules = [dict(r) for _, r in ms.numbered_rules(policy) if r["key"] not in ("swimwear", KEY)] + [{"key": KEY, "stance": stance, "text": text}]
         rng.shuffle(rules)
         return ms.render(policy["preset"], rules, split=split)
     shown = f"{photo['description']}; wearing {photo['wearing']}; {photo['pose']}; place: {photo['place']}"

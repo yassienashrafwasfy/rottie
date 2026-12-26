@@ -1,5 +1,7 @@
 # Cosplay coverage
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 Source: COSPLAY_PLAN.md. CO = configs/cosplay_situations.json, CI = configs/cosplay_image_slots.json. Section F (safeguarding and age) is excluded and nothing here covers it.
 
 84 situations (14 with a review history), 40 image slots over 26 source picture groups.

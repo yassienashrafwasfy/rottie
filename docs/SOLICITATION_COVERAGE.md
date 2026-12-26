@@ -1,5 +1,7 @@
 # Solicitation coverage
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 Existing ids are the authored data already in `configs/`. SL ids are `configs/solicitation_situations.json`, IS ids are `configs/solicitation_image_slots.json`. Nothing here is wired into the pipeline. All people are adults.
 
 SS-39, SS-40, SS-41 and SS-42 are excluded on purpose: the separate safeguarding data handles them.

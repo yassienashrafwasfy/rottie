@@ -1,5 +1,7 @@
 # English Conversation Moderation
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 Run the offline fixture workflow with Python 3.10 or later and `jsonschema` installed.
 
 ```sh

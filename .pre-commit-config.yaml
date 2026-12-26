@@ -22,10 +22,10 @@ repos:
           (?x)^(
             .*\.(ipynb|jsonl|sha256)|
             LICENSE|
-            image_story\.py|
-            tests/test_batch_pilot\.py|
-            tests/test_pipeline\.py|
-            configs/(consent_families|consent_hard_negatives|sexting_situations|typing_habits)\.json
+            gpu_pipeline/image_story\.py|
+            gpu_pipeline/tests/test_batch_pilot\.py|
+            gpu_pipeline/tests/test_pipeline\.py|
+            gpu_pipeline/configs/(consent_families|consent_hard_negatives|sexting_situations|typing_habits)\.json
           )$
       - id: end-of-file-fixer
         exclude: *fixer_exclude

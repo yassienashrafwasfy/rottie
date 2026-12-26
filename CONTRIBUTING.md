@@ -17,7 +17,7 @@ pip install -r requirements-test.txt -r requirements-ci.txt
 Check that it works with the offline example. It needs no GPU:
 
 ```sh
-python offline.py /tmp/rottie-offline
+python gpu_pipeline/offline.py /tmp/rottie-offline
 ```
 
 It prints how many fixture cases it validated and exports them to `/tmp/rottie-offline/fixture_sft.jsonl`.
@@ -29,18 +29,19 @@ Tests run through tox, as they do in CI. `tox.toml` defines the environments, an
 ```sh
 tox                                              # Python 3.12 and 3.14, the shell tests and lint
 tox -e 3.14                                      # one version
-tox -e 3.14 -- tests/test_hard_negatives.py      # one file
+tox -e 3.14 -- gpu_pipeline/tests/test_hard_negatives.py  # one file
 ```
 
 The whole suite takes about 5 minutes per Python version. While you work, the quick option is plain pytest in your own environment, on the files you touch:
 
 ```sh
+cd gpu_pipeline
 PYTHONPATH=tests:. python -m pytest -q tests/test_hard_negatives.py
 ```
 
-In a fresh clone nothing should fail. Four tests in `tests/test_quality_milestone.py` are skipped, because they need private files that are not published.
+In a fresh clone nothing should fail. Four tests in `gpu_pipeline/tests/test_quality_milestone.py` and some in `crew/` are skipped, because they need private files that are not published.
 
-Tests use fake model servers (`tests/fake_g4_server.py`, `tests/fake_g4_hub.py`). No test needs a real model.
+Tests use fake model servers (`gpu_pipeline/tests/fake_g4_server.py`, `gpu_pipeline/tests/fake_g4_hub.py`). No test needs a real model.
 
 ## Install the hooks
 
@@ -72,7 +73,9 @@ Do not skip the hooks with `--no-verify`. If a hook is wrong, fix the hook in it
 
 ## How the pieces fit
 
-The pipeline plans a story, has one model write the chat, has a second model label it and a third review it. Code checks every step. The README section "How the data is made" has the list.
+This part and the next are about the older pipeline in `gpu_pipeline/`. All paths and commands in them start there, so run `cd gpu_pipeline` first. The current dataset pipeline is in [crew/](crew/README.md).
+
+The pipeline plans a story, has one model write the chat, has a second model label it and a third review it. Code checks every step. [docs/PIPELINE.md](docs/PIPELINE.md) has the list.
 
 | Where | What |
 |---|---|
@@ -127,12 +130,12 @@ Rules for good spam situations:
 
 ## Data rules
 
-- No real user messages and no personal data. Write situations yourself. Do not paste chats from Discord, Telegram or any other service.
+- No real user messages and no personal data in this repository. Write situations yourself. Do not paste chats from Discord, Telegram or any other service. (Some dataset rows start from a public chat dataset. The scripts download it, and its text is not kept here.)
 - No secrets: tokens, keys, passwords, private URLs. The hooks help, but you are responsible.
 - Nothing from `run/`, `drafts/`, `data_test/` or `data_gold/`. These hold private run output, drafts and test or gold data. They are not part of the repository.
 - Never write or collect text that sexualizes minors. Child-safety situations may contain only non-sexual warning signs and harmless lookalikes.
 - Do not tune prompts or data on the locked test sets. Do not look at them to decide what to write.
-- `locked_test_guard.py` stops an export that contains locked test text. It compares hashes from `configs/locked_test_hashes.sha256` (a normalized message, hashed, one per line). If it blocks your export, change the training text. Never weaken the guard, remove hashes or add a bypass to get an export through.
+- `gpu_pipeline/locked_test_guard.py` stops an export that contains locked test text. It compares hashes from `gpu_pipeline/configs/locked_test_hashes.sha256` (a normalized message, hashed, one per line). If it blocks your export, change the training text. Never weaken the guard, remove hashes or add a bypass to get an export through.
 - Code that calls models must be tested on fakes first. Do not start paid GPU runs (Colab, cloud) without agreeing on it with the maintainer.
 
 ## Branches and pull requests
@@ -144,4 +147,5 @@ Rules for good spam situations:
 - Write short plain commit messages that say what changed.
 - Before you open the pull request: hooks pass, the tests you touched pass, the notebook is refreshed, and the full suite passes.
 - In the description, say what you added, which files in `configs/` changed, how you checked it, and whether you ran any model.
+- No data files: written chats, model labels and pictures belong in the data folder or on Hugging Face.
 - Do not commit generated output, caches, notebooks you did not refresh, or anything the hooks block.

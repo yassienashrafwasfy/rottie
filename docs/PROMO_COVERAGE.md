@@ -1,5 +1,7 @@
 # Promo coverage
 
+> Paths and commands on this page start in `gpu_pipeline/`, where the older pipeline lives. Run `cd gpu_pipeline` first.
+
 Existing = ids already in configs/ before this step (mechanisms M, hard negatives H/R/N/P, sexting X, image stories I).
 New = configs/promo_situations.json (PR) and configs/promo_image_slots.json (PI). "partly" marks a loose match.
 Existing lists come from a keyword search of the configs, so treat them as a floor.

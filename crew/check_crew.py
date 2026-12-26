@@ -21,7 +21,7 @@ def chat_errors(name, chat, slot):
         errors.append(f"{name}: unknown names {sorted(unknown)}")
     if chat[-1][0] != slot["sender"]:
         errors.append(f"{name}: the last message must be by {slot['sender']}")
-    if len({m[0] for m in chat}) < 3 and len(chat) > 4:
+    if len({m[0] for m in chat}) < 3 and len(chat) > 4 and len(slot["people"]) != 2:  # two people: a private chat
         errors.append(f"{name}: fewer than three people talk")
     for i, m in enumerate(chat, 1):
         if len(m) == 3 and not (isinstance(m[2], int) and 1 <= m[2] < i):
@@ -47,7 +47,7 @@ def slot_errors(slot, row):
     errors = [e for name, chat in chats.items() for e in chat_errors(name, chat, slot)]
     if errors:
         return errors
-    need = {n for n in chats if n in ("bad", "unsure", "v2", "v3")} | ({"chat"} if slot["kind"] == "flip" else set())
+    need = {n for n in chats if n in ("bad", "unsure", "v2", "v3")} | ({"chat"} if slot.get("kind") == "flip" else set())
     if set(cite) != need:
         errors.append(f"cite must have exactly {sorted(need)}")
     for name in need & set(cite):
