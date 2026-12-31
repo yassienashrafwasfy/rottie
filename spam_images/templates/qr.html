@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picture with a QR code</title>
+<!-- A picture template, not a web page: no forms, links or scripts. render.py fills every data-slot. -->
+<link rel="stylesheet" href="base.css">
+<style>
+body { width: 900px; height: 1000px; background: var(--bg); display: grid; place-items: center; }
+.panel { width: 640px; background: #fff; color: #17191f; border-radius: 27px; padding: 41px 52px 37px; text-align: center; box-shadow: 0 32px 72px rgba(0,0,0,.34); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 24px; font-weight: 700; }
+.mark { width: 42px; height: 42px; border-radius: 50%; background: var(--c2); color: #fff; display: grid; place-items: center; font-size: 21px; }
+.headline { font-family: var(--display), sans-serif; font-weight: 800; font-size: 37px; letter-spacing: -.9px; line-height: 1.12; margin: 19px 0 9px; text-wrap: balance; }
+.sub { font-size: 18px; line-height: 1.42; color: #555c69; text-wrap: balance; }
+.qr { width: 286px; height: 286px; margin: 23px auto 21px; padding: 15px; border: 3px solid var(--c2); border-radius: 19px; }
+.qr svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.steps { text-align: left; width: fit-content; margin: 0 auto; display: grid; gap: 9px; counter-reset: s; font-size: 17.5px; }
+.steps li { counter-increment: s; } .steps li::before { content: counter(s) ". "; font-weight: 700; color: var(--c2); }
+.foot { margin-top: 21px; padding-top: 17px; border-top: 1px solid #e4e6ea; font-size: 15px; color: #6a707c; }
+</style>
+</head>
+<body>
+<div class="panel" data-box>
+  <div class="brand"><span class="mark" data-slot="mark"></span><span data-slot="brand"></span></div>
+  <div class="headline" data-slot="headline"></div><div class="sub" data-slot="sub"></div>
+  <div class="qr"><svg viewBox="0 0 29 29"><path data-qr fill="#111"/></svg></div>
+  <ol class="steps" data-list="steps"><li><span></span></li></ol>
+  <div class="foot" data-slot="footer"></div>
+</div>
+</body>
+</html>

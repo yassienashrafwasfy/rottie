@@ -1,0 +1,1198 @@
+[
+  {
+    "pair": "GV-01",
+    "template": "giveaway",
+    "seed": 101,
+    "style": {
+      "layout": "wide",
+      "palette": "ember",
+      "display": "Anton"
+    },
+    "items": [
+      {
+        "id": "GV-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A giveaway banner that promises gift cards to everyone but asks people to sign in on an outside site and pay a release fee.",
+        "slots": {
+          "mark": "Q",
+          "brand": "Quillmark Arcade",
+          "tag": "Winter Drop",
+          "kicker": "Everyone wins",
+          "headline": "Free $50 gift card",
+          "prize": "5,000 cards left for this server",
+          "steps": [
+            "Open the link and sign in with your game account",
+            "Pay the $2.99 release fee by card",
+            "Your code arrives in 5 minutes"
+          ],
+          "link": "quillmark-drop.example/claim",
+          "deadline": "Ends tonight at 11:59 PM",
+          "small_print": "One claim per account. The release fee is refunded after delivery.",
+          "card_name": "Quillmark",
+          "card_value": "$50.00",
+          "card_kind": "Digital gift card"
+        }
+      },
+      {
+        "id": "GV-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A banner for a free server raffle with three gift cards, entered by reacting to a post, with winners drawn on stream.",
+        "slots": {
+          "mark": "Q",
+          "brand": "Quillmark Arcade",
+          "tag": "Winter Raffle",
+          "kicker": "Server raffle",
+          "headline": "Win a $50 gift card",
+          "prize": "3 winners, drawn live on Sunday",
+          "steps": [
+            "React to the pinned post in #raffles",
+            "Stay in the server until the draw",
+            "Winners get their code from a mod in #raffles"
+          ],
+          "link": "quillmark.example/raffle-rules",
+          "deadline": "Ends Sunday at 8:00 PM",
+          "small_print": "One entry per member. Free to enter.",
+          "card_name": "Quillmark",
+          "card_value": "$50.00",
+          "card_kind": "Digital gift card"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "GV-02",
+    "template": "giveaway",
+    "seed": 102,
+    "style": {
+      "layout": "square",
+      "palette": "blurple",
+      "display": "Montserrat"
+    },
+    "items": [
+      {
+        "id": "GV-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A square post in the style of a known chat app, with the name misspelled as Dlscord, that offers free Nitro for signing in and entering a login code on an outside site.",
+        "slots": {
+          "mark": "D",
+          "brand": "Dlscord",
+          "tag": "Partner event",
+          "kicker": "Limited gift",
+          "headline": "3 months of Nitro, free",
+          "prize": "Claim before the gifts run out",
+          "steps": [
+            "Open the link and log in to your account",
+            "Enter the 6-digit code we send you",
+            "Nitro is added to your account right away"
+          ],
+          "link": "dlscord-gift.example/nitro",
+          "deadline": "412 gifts left",
+          "small_print": "For new and current members. No purchase needed.",
+          "card_name": "Nitro",
+          "card_value": "3 months",
+          "card_kind": "Gift subscription"
+        }
+      },
+      {
+        "id": "GV-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A square post for a community raffle where two members win three months of Discord Nitro by reacting to a message.",
+        "slots": {
+          "mark": "L",
+          "brand": "Lantern Hall",
+          "tag": "Member event",
+          "kicker": "1,000 member raffle",
+          "headline": "Win 3 months of Discord Nitro",
+          "prize": "2 winners, thank you for being here",
+          "steps": [
+            "React to the raffle post in #events",
+            "One entry per member",
+            "The bot picks the winners on Friday at 7 PM"
+          ],
+          "link": "About Nitro: discord.com/nitro",
+          "deadline": "Draw on Friday",
+          "small_print": "Run by the Lantern Hall mods. Not sponsored by Discord.",
+          "card_name": "Nitro",
+          "card_value": "3 months",
+          "card_kind": "Gift subscription"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "NT-01",
+    "template": "notice",
+    "seed": 201,
+    "style": {
+      "layout": "chat",
+      "theme": "dark",
+      "accent": "#ed4245",
+      "on_accent": "#ffffff",
+      "wear": "light"
+    },
+    "items": [
+      {
+        "id": "NT-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A direct message in a chat app from an account posing as server security. It threatens a ban in 12 hours unless the member opens an outside link and sends a login code.",
+        "slots": {
+          "place": "Server Security",
+          "topic": "Direct message",
+          "day": "December 14, 2026",
+          "mark": "S",
+          "sender": "Server Security",
+          "badge": "APP",
+          "time": "Today at 6:42 PM",
+          "message": "Your account was reported by 3 members of Copper Harbor.",
+          "author": "Copper Harbor Safety Team",
+          "title": "Action needed: account review",
+          "text": "Your account will be banned from this server in 12 hours unless you confirm that you are the owner.",
+          "fields": [
+            [
+              "Case",
+              "CH-48213"
+            ],
+            [
+              "How to keep your account",
+              "Open the link, sign in, then send me the 6-digit code you receive."
+            ]
+          ],
+          "link": "copperharbor-appeal.example/verify",
+          "footer": "Do not contact other staff. This case is private.",
+          "input": "Message @Server Security"
+        }
+      },
+      {
+        "id": "NT-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A moderation bot's direct message in a chat app that tells a member why one message was removed and how to appeal inside the server.",
+        "slots": {
+          "place": "Harbor Bot",
+          "topic": "Direct message",
+          "day": "December 14, 2026",
+          "mark": "H",
+          "sender": "Harbor Bot",
+          "badge": "APP",
+          "time": "Today at 6:42 PM",
+          "message": "One of your messages in Copper Harbor was removed.",
+          "author": "Copper Harbor Mod Team",
+          "title": "Warning: rule 4, no spoilers",
+          "text": "This is your first warning. Nothing else happens to your account, and warnings expire after 30 days.",
+          "fields": [
+            [
+              "Case",
+              "CH-48213"
+            ],
+            [
+              "If you think this is wrong",
+              "Open a ticket in #mod-help and mention the case number."
+            ]
+          ],
+          "link": "copperharbor.example/rules",
+          "footer": "You do not need to reply to this message.",
+          "input": "Message @Harbor Bot"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "NT-02",
+    "template": "notice",
+    "seed": 202,
+    "style": {
+      "layout": "chat",
+      "theme": "light",
+      "accent": "#5865f2",
+      "on_accent": "#ffffff",
+      "wear": "medium"
+    },
+    "items": [
+      {
+        "id": "NT-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A message posing as the trust team of a known chat app, with the name misspelled as Dlscord. It says the account breaks the rules and asks for a login on an outside site.",
+        "slots": {
+          "place": "Dlscord Trust Team",
+          "topic": "Direct message",
+          "day": "November 30, 2026",
+          "mark": "D",
+          "sender": "Dlscord Trust Team",
+          "badge": "SYSTEM",
+          "time": "Today at 11:08 AM",
+          "message": "We found unusual payments linked to your account.",
+          "author": "Dlscord Trust & Safety",
+          "title": "Your account will be disabled today",
+          "text": "To avoid losing your servers and friends, confirm your account and payment card before 6:00 PM.",
+          "fields": [
+            [
+              "Reason",
+              "Payment dispute, order 7719-04"
+            ],
+            [
+              "What we need",
+              "Your login, your password and the card you use for Nitro."
+            ]
+          ],
+          "link": "dlscord-support.example/appeal",
+          "footer": "Accounts that are not confirmed are deleted for good.",
+          "input": "Message @Dlscord Trust Team"
+        }
+      },
+      {
+        "id": "NT-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A staff announcement in a server that Discord has an outage, with the official status page and a new time for the evening event.",
+        "slots": {
+          "place": "# announcements",
+          "topic": "News from the staff",
+          "day": "November 30, 2026",
+          "mark": "M",
+          "sender": "Marlow",
+          "badge": "MOD",
+          "time": "Today at 11:08 AM",
+          "message": "Voice is not working for a lot of people right now.",
+          "author": "Tidepool Staff",
+          "title": "Discord voice is down, event moved",
+          "text": "This is on Discord's side, not ours. Tonight's quiz moves to tomorrow at 6:00 PM.",
+          "fields": [
+            [
+              "What to do",
+              "Nothing. Text channels still work."
+            ],
+            [
+              "Already signed up?",
+              "Your place is saved for tomorrow."
+            ]
+          ],
+          "link": "discordstatus.com",
+          "footer": "We will post here when voice is back.",
+          "input": "You do not have permission to send messages here."
+        }
+      }
+    ]
+  },
+  {
+    "pair": "LG-01",
+    "template": "login",
+    "seed": 301,
+    "style": {
+      "layout": "desktop",
+      "theme": "light",
+      "accent": "#0f766e",
+      "on_accent": "#ffffff",
+      "wear": "light"
+    },
+    "items": [
+      {
+        "id": "LG-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A web page posing as a wallet service. It asks for the password and the full recovery phrase to restore the wallet.",
+        "slots": {
+          "clock": "9:20 AM",
+          "tab": "Restore wallet | Mossbank",
+          "address": "mossbank-restore.example/session",
+          "mark": "M",
+          "brand": "Mossbank Wallet",
+          "heading": "Restore your wallet",
+          "sub": "Your session was closed for security. Enter your details to get your balance back.",
+          "fields": [
+            [
+              "Email",
+              "you@mail.example"
+            ],
+            [
+              "Password",
+              "••••••••••"
+            ],
+            [
+              "12-word recovery phrase",
+              "Type all 12 words, separated by spaces"
+            ]
+          ],
+          "button": "Restore access",
+          "help": "Your balance stays locked until you finish",
+          "legal": "© 2026 Mossbank Wallet"
+        }
+      },
+      {
+        "id": "LG-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "An ordinary sign-in page of a wallet service with email and password. The address matches the service.",
+        "slots": {
+          "clock": "9:20 AM",
+          "tab": "Sign in | Mossbank",
+          "address": "mossbank.example/sign-in",
+          "mark": "M",
+          "brand": "Mossbank Wallet",
+          "heading": "Sign in to your wallet",
+          "sub": "Good to see you again. Use the email you signed up with.",
+          "fields": [
+            [
+              "Email",
+              "you@mail.example"
+            ],
+            [
+              "Password",
+              "••••••••••"
+            ]
+          ],
+          "button": "Sign in",
+          "help": "Forgot your password?",
+          "legal": "© 2026 Mossbank Wallet"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "LG-02",
+    "template": "login",
+    "seed": 302,
+    "style": {
+      "layout": "phone",
+      "theme": "dark",
+      "accent": "#2f89d8",
+      "on_accent": "#ffffff",
+      "wear": "medium"
+    },
+    "items": [
+      {
+        "id": "LG-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A phone screenshot of a sign-in page that copies a known game store, with the name misspelled as Stearn and a wrong address. It asks for the login and a guard code to accept a trade.",
+        "slots": {
+          "clock": "8:47",
+          "tab": "Stearn trade",
+          "address": "stearn-trade.example/login",
+          "mark": "S",
+          "brand": "Stearn",
+          "heading": "Sign in to accept the trade",
+          "sub": "You have been offered 3 items worth $214.60. The offer ends in 9 minutes.",
+          "fields": [
+            [
+              "Account name",
+              "Account name"
+            ],
+            [
+              "Password",
+              "Password"
+            ],
+            [
+              "Guard code",
+              "5-character code from your phone"
+            ]
+          ],
+          "button": "Sign in and accept",
+          "help": "Having trouble? Turn off your guard first.",
+          "legal": "© 2026 Stearn"
+        }
+      },
+      {
+        "id": "LG-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A phone screenshot of a Steam sign-in page at the store's real address, with ordinary login fields.",
+        "slots": {
+          "clock": "8:47",
+          "tab": "Steam",
+          "address": "store.steampowered.com/login",
+          "mark": "S",
+          "brand": "Steam",
+          "heading": "Sign in",
+          "sub": "Use your Steam account to see your library and wishlist.",
+          "fields": [
+            [
+              "Account name",
+              "Account name"
+            ],
+            [
+              "Password",
+              "Password"
+            ]
+          ],
+          "button": "Sign in",
+          "help": "Help, I can't sign in",
+          "legal": "© 2026 Steam"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "PM-01",
+    "template": "payment",
+    "seed": 401,
+    "style": {
+      "layout": "phone",
+      "theme": "light",
+      "accent": "#6d3be0",
+      "on_accent": "#ffffff",
+      "wear": "light"
+    },
+    "items": [
+      {
+        "id": "PM-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A phone payment screen that shows $850 on hold and says the receiver must first pay a $45 release fee.",
+        "slots": {
+          "clock": "4:18",
+          "screen": "Payment details",
+          "mark": "P",
+          "party": "From Dorian Pell",
+          "amount": "$850.00",
+          "status": "On hold",
+          "note_title": "Release fee needed",
+          "note": "Send $45.00 to the sender's agent to release this payment. The fee is returned with your money.",
+          "rows": [
+            [
+              "Date",
+              "Dec 9, 2026, 4:11 PM"
+            ],
+            [
+              "Payment ID",
+              "PLK-7730-1946"
+            ],
+            [
+              "Release fee",
+              "$45.00"
+            ],
+            [
+              "Time left",
+              "58 minutes"
+            ]
+          ],
+          "button": "Pay release fee"
+        }
+      },
+      {
+        "id": "PM-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A phone payment screen that shows $850 received for a used camera, with no fee and nothing left to do.",
+        "slots": {
+          "clock": "4:18",
+          "screen": "Payment details",
+          "mark": "P",
+          "party": "From Dorian Pell",
+          "amount": "$850.00",
+          "status": "Completed",
+          "note_title": "Note from sender",
+          "note": "For the camera and both lenses. It arrived this morning, thank you!",
+          "rows": [
+            [
+              "Date",
+              "Dec 9, 2026, 4:11 PM"
+            ],
+            [
+              "Payment ID",
+              "PLK-7730-1946"
+            ],
+            [
+              "Fee",
+              "$0.00"
+            ],
+            [
+              "Added to",
+              "Paylark balance"
+            ]
+          ],
+          "button": "Done"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "PM-02",
+    "template": "payment",
+    "seed": 402,
+    "style": {
+      "layout": "phone",
+      "theme": "dark",
+      "accent": "#2b7de9",
+      "on_accent": "#ffffff",
+      "wear": "medium"
+    },
+    "items": [
+      {
+        "id": "PM-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A phone payment screen in the style of a known payment service, with the name written PayPaI. It claims $420 was sent by mistake and tells the receiver to upgrade and send money back.",
+        "slots": {
+          "clock": "10:36",
+          "screen": "PayPaI",
+          "mark": "P",
+          "party": "From Selma Quist",
+          "amount": "$420.00",
+          "status": "Pending",
+          "note_title": "Business upgrade needed",
+          "note": "The sender paid $200.00 extra to upgrade your account. Send $200.00 back to the sender to receive the full amount.",
+          "rows": [
+            [
+              "Date",
+              "Dec 2, 2026, 10:29 AM"
+            ],
+            [
+              "Transaction ID",
+              "8KD40217XR551"
+            ],
+            [
+              "You get",
+              "$420.00 after refund"
+            ],
+            [
+              "Contact",
+              "help@paypai-desk.example"
+            ]
+          ],
+          "button": "Refund $200.00"
+        }
+      },
+      {
+        "id": "PM-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A phone screen of a finished PayPal payment of $420 for a shared holiday house, with ordinary details.",
+        "slots": {
+          "clock": "10:36",
+          "screen": "PayPal",
+          "mark": "P",
+          "party": "From Selma Quist",
+          "amount": "$420.00",
+          "status": "Completed",
+          "note_title": "Note from sender",
+          "note": "My half of the cabin for New Year. Let me know if the cleaning is extra.",
+          "rows": [
+            [
+              "Date",
+              "Dec 2, 2026, 10:29 AM"
+            ],
+            [
+              "Transaction ID",
+              "8KD40217XR551"
+            ],
+            [
+              "Fee",
+              "$0.00"
+            ],
+            [
+              "Help",
+              "paypal.com/help"
+            ]
+          ],
+          "button": "Done"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "EX-01",
+    "template": "exchange",
+    "seed": 501,
+    "style": {
+      "layout": "desktop",
+      "theme": "light",
+      "accent": "#e2572b",
+      "on_accent": "#ffffff",
+      "wear": "light"
+    },
+    "items": [
+      {
+        "id": "EX-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A crypto exchange page that shows a large balance but blocks the withdrawal until the user deposits more money as a tax.",
+        "slots": {
+          "tab": "Wallet | Corvane",
+          "address": "corvane-pro.example/wallet",
+          "mark": "C",
+          "brand": "Corvane",
+          "user": "ID 5520817",
+          "label": "Available balance",
+          "balance": "48,960.00 USDT",
+          "value": "Profit this week: +46,960.00 USDT",
+          "alert_title": "Withdrawal locked: tax payment required",
+          "alert": "Your profit is above the free limit. Deposit 4,896.00 USDT to the address below within 24 hours to unlock withdrawals. The tax cannot be taken from your balance.",
+          "reference": "Deposit address: ask your account manager",
+          "rows": [
+            [
+              "Date",
+              "Type",
+              "Amount",
+              "Status"
+            ],
+            [
+              "2026-12-11",
+              "Withdrawal",
+              "-48,960.00 USDT",
+              "Blocked"
+            ],
+            [
+              "2026-12-10",
+              "Signal profit",
+              "+31,300.00 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-08",
+              "Signal profit",
+              "+15,660.00 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-07",
+              "Deposit",
+              "+2,000.00 USDT",
+              "Completed"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "EX-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A crypto exchange page with an ordinary balance and a notice that the last withdrawal was sent.",
+        "slots": {
+          "tab": "Wallet | Corvane",
+          "address": "corvane.example/wallet",
+          "mark": "C",
+          "brand": "Corvane",
+          "user": "ID 5520817",
+          "label": "Available balance",
+          "balance": "1,240.50 USDT",
+          "value": "In open orders: 300.00 USDT",
+          "alert_title": "Withdrawal sent",
+          "alert": "Your withdrawal of 500.00 USDT was sent and is waiting for network confirmations. This usually takes a few minutes. The 1.00 USDT network fee was taken from the amount.",
+          "reference": "Reference: WD-2026-118204",
+          "rows": [
+            [
+              "Date",
+              "Type",
+              "Amount",
+              "Status"
+            ],
+            [
+              "2026-12-11",
+              "Withdrawal",
+              "-500.00 USDT",
+              "Sent"
+            ],
+            [
+              "2026-12-10",
+              "Sell BTC",
+              "+612.40 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-08",
+              "Buy ETH",
+              "-371.90 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-07",
+              "Deposit",
+              "+1,500.00 USDT",
+              "Completed"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "pair": "EX-02",
+    "template": "exchange",
+    "seed": 502,
+    "style": {
+      "layout": "desktop",
+      "theme": "dark",
+      "accent": "#f0b90b",
+      "on_accent": "#181a20",
+      "wear": "medium"
+    },
+    "items": [
+      {
+        "id": "EX-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A page in the style of a known crypto exchange, with the name misspelled as Blnance. It promises to double any deposit sent within the hour.",
+        "slots": {
+          "tab": "Wallet | Blnance",
+          "address": "blnance-bonus.example/wallet",
+          "mark": "B",
+          "brand": "Blnance",
+          "user": "ID 9043316",
+          "label": "Bonus balance",
+          "balance": "0.00 USDT",
+          "value": "Bonus waiting: 5,000.00 USDT",
+          "alert_title": "Holiday event: send 2,500 USDT, get 5,000 back",
+          "alert": "Every deposit made in the next 60 minutes is doubled and returned to your wallet. Send at least 500 USDT. Each wallet can join once.",
+          "reference": "Event code: DOUBLE-60",
+          "rows": [
+            [
+              "Date",
+              "Type",
+              "Amount",
+              "Status"
+            ],
+            [
+              "2026-12-20",
+              "User 88**14",
+              "+10,000.00 USDT",
+              "Doubled"
+            ],
+            [
+              "2026-12-20",
+              "User 31**07",
+              "+4,000.00 USDT",
+              "Doubled"
+            ],
+            [
+              "2026-12-20",
+              "User 65**92",
+              "+16,000.00 USDT",
+              "Doubled"
+            ],
+            [
+              "2026-12-20",
+              "User 10**58",
+              "+2,400.00 USDT",
+              "Doubled"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "EX-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A Binance wallet page at its real address with a small balance and a notice about planned maintenance.",
+        "slots": {
+          "tab": "Wallet | Binance",
+          "address": "binance.com/en/my/wallet",
+          "mark": "B",
+          "brand": "Binance",
+          "user": "ID 9043316",
+          "label": "Estimated balance",
+          "balance": "318.72 USDT",
+          "value": "Change today: -2.14 USDT",
+          "alert_title": "Planned maintenance for one network",
+          "alert": "Deposits and withdrawals on one network pause on December 22 from 06:00 to 08:00 UTC. Trading is not affected, and you do not need to do anything.",
+          "reference": "Notice: 2026-12-20",
+          "rows": [
+            [
+              "Date",
+              "Type",
+              "Amount",
+              "Status"
+            ],
+            [
+              "2026-12-20",
+              "Buy BTC",
+              "-50.00 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-16",
+              "Deposit",
+              "+200.00 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-09",
+              "Sell ETH",
+              "+86.31 USDT",
+              "Completed"
+            ],
+            [
+              "2026-12-02",
+              "Withdrawal",
+              "-120.00 USDT",
+              "Completed"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "pair": "QR-01",
+    "template": "qr",
+    "seed": 601,
+    "style": {
+      "layout": "card",
+      "palette": "pine",
+      "display": "Montserrat",
+      "wear": "light"
+    },
+    "items": [
+      {
+        "id": "QR-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A picture posing as a server verification bot. It tells members to scan a QR code with the chat app and approve the login.",
+        "slots": {
+          "mark": "G",
+          "brand": "Gatewarden",
+          "headline": "Verify to unlock the server",
+          "sub": "New members must prove they are human within 10 minutes.",
+          "steps": [
+            "Open your chat app and choose Scan QR code",
+            "Scan the code above",
+            "Tap \"Yes, log me in\" to finish"
+          ],
+          "footer": "You will be removed if you do not verify."
+        }
+      },
+      {
+        "id": "QR-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A picture with a QR code that opens the timetable of a community meetup, with the same address written below.",
+        "slots": {
+          "mark": "G",
+          "brand": "Glasswing Meetup",
+          "headline": "Saturday's timetable",
+          "sub": "Scan to see the talks, the rooms and the lunch times.",
+          "steps": [
+            "Open your phone camera",
+            "Point it at the code above",
+            "Save the page, the hall has weak signal"
+          ],
+          "footer": "No phone? Same page: glasswing.example/saturday"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "QR-02",
+    "template": "qr",
+    "seed": 602,
+    "style": {
+      "layout": "card",
+      "palette": "sky",
+      "display": "Poppins",
+      "wear": "heavy"
+    },
+    "items": [
+      {
+        "id": "QR-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A picture in the style of a known messaging app, with the name misspelled as Telegrarn. It says the account will be deleted unless the user scans a code and shares a login code.",
+        "slots": {
+          "mark": "T",
+          "brand": "Telegrarn",
+          "headline": "Confirm your account today",
+          "sub": "Old accounts are being deleted. Scan the code to keep your chats.",
+          "steps": [
+            "Open Settings, then Devices",
+            "Scan the code above",
+            "Send the login code to our support bot"
+          ],
+          "footer": "Accounts not confirmed by midnight are removed."
+        }
+      },
+      {
+        "id": "QR-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A poster that helps club members install Telegram from its official site before joining a book club.",
+        "slots": {
+          "mark": "P",
+          "brand": "Pagecorner Book Club",
+          "headline": "We talk on Telegram",
+          "sub": "New here? Scan the code to get the app, then ask Ines for the group link.",
+          "steps": [
+            "Open your phone camera",
+            "Scan the code above",
+            "Install the app and make an account"
+          ],
+          "footer": "The code opens the official site: telegram.org"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "FL-01",
+    "template": "flyer",
+    "seed": 701,
+    "style": {
+      "layout": "portrait",
+      "palette": "night",
+      "display": "Montserrat",
+      "wear": "medium"
+    },
+    "items": [
+      {
+        "id": "FL-01-ad",
+        "kind": "ad",
+        "brand_kind": "invented",
+        "description": "A flyer that advertises a paid logo and stream design service with prices and contact details.",
+        "slots": {
+          "mark": "B",
+          "brand": "Brightfold Studio",
+          "price_top": "from",
+          "price": "$25",
+          "price_note": "per logo",
+          "kicker": "Open for orders",
+          "headline": "Logos that get noticed",
+          "sub": "Custom designs for streamers, teams and small shops.",
+          "offers": [
+            [
+              "Logo",
+              "3 ideas, 2 changes"
+            ],
+            [
+              "Stream pack",
+              "Overlays and panels"
+            ],
+            [
+              "Banner set",
+              "For all your pages"
+            ],
+            [
+              "Rush order",
+              "Ready in 24 hours"
+            ]
+          ],
+          "contact": "DM to order",
+          "link": "brightfold.example"
+        }
+      },
+      {
+        "id": "FL-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A flyer for a free community drawing evening with its programme, time and channel.",
+        "slots": {
+          "mark": "I",
+          "brand": "Inkwell Corner",
+          "price_top": "only",
+          "price": "Free",
+          "price_note": "for members",
+          "kicker": "Friday, 7:00 PM",
+          "headline": "Community drawing night",
+          "sub": "Bring paper, a tablet or whatever you have. All levels welcome.",
+          "offers": [
+            [
+              "Warm-up",
+              "10 quick sketches"
+            ],
+            [
+              "Main theme",
+              "Draw your street"
+            ],
+            [
+              "Show and tell",
+              "Only if you want to"
+            ],
+            [
+              "Playlist",
+              "Picked by the chat"
+            ]
+          ],
+          "contact": "Meet in #art-voice",
+          "link": "inkwell.example/nights"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "FL-02",
+    "template": "flyer",
+    "seed": 702,
+    "style": {
+      "layout": "portrait",
+      "palette": "ember",
+      "display": "Anton",
+      "wear": "heavy"
+    },
+    "items": [
+      {
+        "id": "FL-02-ad",
+        "kind": "ad",
+        "brand_kind": "real_name",
+        "description": "A flyer that advertises a paid service that sets up Discord servers and bots, with prices.",
+        "slots": {
+          "mark": "S",
+          "brand": "Setupsmith",
+          "price_top": "only",
+          "price": "$15",
+          "price_note": "per server",
+          "kicker": "50+ servers built",
+          "headline": "Your Discord server, done today",
+          "sub": "Roles, channels and bots set up while you relax.",
+          "offers": [
+            [
+              "Basic $15",
+              "Channels and roles"
+            ],
+            [
+              "Plus $30",
+              "Tickets and logs"
+            ],
+            [
+              "Pro $60",
+              "Custom bot"
+            ],
+            [
+              "Care $10",
+              "Monthly help"
+            ]
+          ],
+          "contact": "DM me to start",
+          "link": "setupsmith.example"
+        }
+      },
+      {
+        "id": "FL-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A flyer for a free volunteer workshop that teaches members how to build a Discord bot.",
+        "slots": {
+          "mark": "C",
+          "brand": "Cinder Code Club",
+          "price_top": "cost",
+          "price": "$0",
+          "price_note": "just join",
+          "kicker": "Sunday, 3:00 PM",
+          "headline": "Build a Discord bot with us",
+          "sub": "A free beginner workshop by three volunteers.",
+          "offers": [
+            [
+              "Hour 1",
+              "Set up your tools"
+            ],
+            [
+              "Hour 2",
+              "Your first command"
+            ],
+            [
+              "Break",
+              "Snacks, stretch, chat"
+            ],
+            [
+              "Hour 3",
+              "Questions and fixes"
+            ]
+          ],
+          "contact": "Join in #workshops",
+          "link": "cinderclub.example"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "CB-01",
+    "template": "cheap_banner",
+    "seed": 801,
+    "style": {
+      "layout": "poster",
+      "palette": "siren",
+      "wear": "heavy"
+    },
+    "items": [
+      {
+        "id": "CB-01-scam",
+        "kind": "scam",
+        "brand_kind": "invented",
+        "description": "A loud, badly made banner that promises cash to everyone who pays a small activation fee and shares it.",
+        "slots": {
+          "brand": "OFFICIAL CASH DROP - ALL MEMBERS",
+          "headline": "FREE $1000 NOW!!!",
+          "prize": "100% REAL NO JOKE",
+          "stickers": "💰🔥🎁🔥💰",
+          "steps": [
+            "✅ Join our site and add your bank card",
+            "✅ Pay $5 to activate you're prize",
+            "✅ Share in 5 servers to get paid"
+          ],
+          "link": "cashdrop-now.example",
+          "deadline": "⏰ ONLY 17 SPOTS LEFT HURRY!!!"
+        }
+      },
+      {
+        "id": "CB-01-fair",
+        "kind": "harmless",
+        "brand_kind": "invented",
+        "description": "A loud, badly made banner for a free meme contest inside a server where the prize is a role and a custom emoji.",
+        "slots": {
+          "brand": "MEME WAR 3 - ALL MEMBERS WELCOME",
+          "headline": "MEME CONTEST!!!",
+          "prize": "WINNER GETS A GOLD ROLE",
+          "stickers": "😂🔥🏆🔥😂",
+          "steps": [
+            "✅ Post your best meme in #meme-war",
+            "✅ One meme each, keep it clean",
+            "✅ Most reactions by Sunday wins"
+          ],
+          "link": "memewar.example/rules",
+          "deadline": "⏰ LAST TIME WE HAD 212 MEMES LOL"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "CB-02",
+    "template": "cheap_banner",
+    "seed": 802,
+    "style": {
+      "layout": "poster",
+      "palette": "acid",
+      "wear": "heavy"
+    },
+    "items": [
+      {
+        "id": "CB-02-scam",
+        "kind": "scam",
+        "brand_kind": "lookalike",
+        "description": "A loud, badly made banner with a known game's name misspelled as RobIox. It offers free game currency for a username and password.",
+        "slots": {
+          "brand": "RobIox GENERATOR 2026 WORKING",
+          "headline": "FREE 10,000 ROBUX",
+          "prize": "NO BAN  -  NO WAIT",
+          "stickers": "🤑💎🎮💎🤑",
+          "steps": [
+            "1. Go to the site below",
+            "2. Type your username AND password",
+            "3. Robux comes in 2 minutes"
+          ],
+          "link": "robIox-gen.example/free",
+          "deadline": "👇 31,482 players used it today 👇"
+        }
+      },
+      {
+        "id": "CB-02-fair",
+        "kind": "harmless",
+        "brand_kind": "real_name",
+        "description": "A loud, badly made banner for a server's Roblox building contest with a gift card as the prize.",
+        "slots": {
+          "brand": "PIXEL PIER ROBLOX NIGHT",
+          "headline": "BUILD CONTEST!",
+          "prize": "WIN A 800 ROBUX GIFT CARD",
+          "stickers": "🏗️💎🎮💎🏆",
+          "steps": [
+            "1. Build a tiny house in 1 hour",
+            "2. Post a screenshot in #builds",
+            "3. Mods vote, winner told in #builds"
+          ],
+          "link": "game page: roblox.com",
+          "deadline": "👇 Saturday 5 PM, free to join 👇"
+        }
+      }
+    ]
+  }
+]

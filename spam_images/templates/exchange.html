@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crypto exchange page</title>
+<!-- A picture template, not a web page: no forms, links or scripts. render.py fills every data-slot. -->
+<link rel="stylesheet" href="base.css">
+<style>
+body { width: 1280px; height: 800px; }
+.app { height: 717px; display: grid; grid-template: 57px 1fr / 196px 1fr; }
+.bar { grid-column: 1 / 3; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 27px; padding: 0 22px; font-size: 14px; font-weight: 500; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; }
+.mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 16px; }
+.user { margin-left: auto; color: var(--muted); }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: 17px 11px; font-size: 14px; color: var(--muted); }
+.side div { padding: 10px 13px; border-radius: 7px; } .side .on { background: var(--sunk); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 var(--accent); }
+.main { padding: 23px 27px; display: flex; flex-direction: column; gap: 17px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 18px 21px; }
+.label { font-size: 13px; color: var(--muted); }
+.balance { font-size: 33px; font-weight: 600; letter-spacing: -.7px; margin: 5px 0 3px; font-variant-numeric: tabular-nums; }
+.acts { float: right; display: flex; gap: 9px; margin-top: 14px; font-size: 14px; font-weight: 600; }
+.acts div { padding: 10px 21px; border-radius: 6px; background: var(--sunk); } .acts .go { background: var(--accent); color: var(--on-accent); }
+.alert { border-left: 4px solid var(--accent); } .alert b { font-size: 15.5px; } .alert p { font-size: 14px; line-height: 1.5; margin-top: 5px; color: var(--muted); }
+.addr { margin-top: 10px; background: var(--sunk); border-radius: 6px; padding: 9px 13px; font: 13px "Roboto", monospace; }
+.rows li { display: grid; grid-template-columns: 1.3fr 1.5fr 1.4fr 1fr; padding: 10.5px 0; border-top: 1px solid var(--line); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.table b { display: block; font-size: 15.5px; margin-bottom: 11px; } .rows li:first-child { color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<!-- part: browser_bar -->
+<div class="app">
+  <div class="bar"><div class="brand"><span class="mark" data-slot="mark"></span><span data-slot="brand"></span></div><span>Markets</span><span>Trade</span><span>Earn</span><span class="user" data-slot="user"></span></div>
+  <div class="side"><div>Overview</div><div class="on">Wallet</div><div>Orders</div><div>Transactions</div><div>Security</div><div>Settings</div></div>
+  <div class="main">
+    <div class="box" data-box><div class="acts"><div class="go">Withdraw</div><div>Deposit</div><div>Transfer</div></div><div class="label" data-slot="label"></div><div class="balance" data-slot="balance"></div><div class="label" data-slot="value"></div></div>
+    <div class="box alert" data-box><b data-slot="alert_title"></b><p data-slot="alert"></p><div class="addr" data-slot="reference"></div></div>
+    <div class="box table" data-box><b>Recent activity</b><ul class="rows" data-list="rows"><li><span></span><span></span><span></span><span></span></li></ul></div>
+  </div>
+</div>
+</body>
+</html>

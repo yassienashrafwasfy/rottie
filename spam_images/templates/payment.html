@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment screen on a phone</title>
+<!-- A picture template, not a web page: no forms, links or scripts. render.py fills every data-slot. -->
+<link rel="stylesheet" href="base.css">
+<style>
+body { width: 390px; height: 844px; font-family: "Roboto", "Emoji", sans-serif; }
+.head { height: 48px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; position: relative; }
+.head svg { position: absolute; left: 19px; }
+.sum { text-align: center; padding: 19px 22px 21px; }
+.mark { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 11px; background: var(--accent); color: var(--on-accent); font-size: 25px; font-weight: 700; display: grid; place-items: center; }
+.who { font-size: 16px; font-weight: 500; }
+.amount { font-size: 43px; font-weight: 600; letter-spacing: -1px; margin: 7px 0 10px; }
+.status { display: inline-block; font-size: 13.5px; font-weight: 600; padding: 5px 13px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.note { margin: 0 16px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.note b { display: block; font-size: 14.5px; margin-bottom: 4px; } .note div { font-size: 14.5px; line-height: 1.42; color: var(--muted); }
+.rows { margin: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px 16px; }
+.rows li { display: flex; justify-content: space-between; gap: 18px; padding: 12.5px 0; font-size: 14.5px; border-top: 1px solid var(--line); }
+.rows li:first-child { border: 0; } .rows span:first-child { color: var(--muted); } .rows span + span { font-weight: 500; text-align: right; }
+.button { position: absolute; left: 16px; right: 16px; bottom: 39px; background: var(--accent); color: var(--on-accent); text-align: center; font-size: 16px; font-weight: 600; border-radius: 25px; padding: 14px; }
+</style>
+</head>
+<body>
+<!-- part: phone_bar -->
+<div class="head"><svg width="12" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2L2 10l8 8"/></svg><span data-slot="screen"></span></div>
+<div class="sum"><div class="mark" data-slot="mark"></div><div class="who" data-slot="party"></div><div class="amount" data-slot="amount"></div><div class="status" data-slot="status"></div></div>
+<div class="note" data-box><b data-slot="note_title"></b><div data-slot="note"></div></div>
+<ul class="rows" data-list="rows" data-box><li><span></span><span></span></li></ul>
+<div class="button" data-slot="button"></div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Fonts and colours that every template shares. */
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Roboto"; src: url("fonts/Roboto.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans"; src: url("fonts/NotoSans.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Anton"; src: url("fonts/Anton.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+body { overflow: hidden; position: relative; font-family: "Inter", "Emoji", sans-serif; color: var(--ink); background: var(--page); }
+.light { --page: #f4f5f7; --surface: #ffffff; --sunk: #eef0f3; --ink: #16181d; --muted: #656b76; --line: #dfe2e7; }
+.dark { --page: #111318; --surface: #1b1e25; --sunk: #14161b; --ink: #eceef2; --muted: #969daa; --line: #2d313b; }
+
+.phonebar { display: none; height: 50px; padding: 16px 27px 0 34px; align-items: center; font-size: 16px; font-weight: 600; }
+.phonebar svg { margin-left: 6px; } .phonebar span { margin-right: auto; }
+.phone .phonebar { display: flex; }
+.phone::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink); }
+
+.browser { --bar: #dfe3ea; --tab: #fff; --pill: #eef1f6; --bink: #30343b; font-size: 13px; color: var(--bink); }
+.dark .browser { --bar: #202124; --tab: #35363a; --pill: #202124; --bink: #dadce0; }
+.browser .tabs { height: 40px; background: var(--bar); display: flex; align-items: flex-end; padding-left: 9px; }
+.browser .tab { width: 236px; height: 33px; background: var(--tab); border-radius: 9px 9px 0 0; display: flex; align-items: center; gap: 9px; padding: 0 12px; }
+.browser .tab i { width: 15px; height: 15px; border-radius: 4px; background: var(--accent); }
+.browser .tab b { margin-left: auto; font-weight: 400; opacity: .7; }
+.browser .win { margin-left: auto; align-self: center; display: flex; gap: 31px; padding-right: 18px; }
+.browser .nav { height: 43px; background: var(--tab); display: flex; align-items: center; gap: 19px; padding: 0 15px; border-bottom: 1px solid var(--line); }
+.browser .pill { flex: 1; height: 31px; border-radius: 16px; background: var(--pill); display: flex; align-items: center; gap: 9px; padding: 0 14px; font: 14px "Roboto", sans-serif; }
+.phone .browser .tabs, .phone .browser .nav > svg { display: none; }
+.phone .browser .nav { height: 56px; background: var(--page); }
+.phone .browser .pill { height: 40px; justify-content: center; font-size: 15px; }
